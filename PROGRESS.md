@@ -19,7 +19,8 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 | College (S2): header, Claim vs Evidence card, Placement Reality, Student Voice (3 rows, one "Not enough data"), photo mosaic with pop-in, Sources, footer | ✅ | Rendered; Attendance row expands to legend + 2 dated quotes ("Older" tag on 2021) |
 | Laptop (1280px) and phone (375px) layouts | ✅ | No sideways scrolling on any page at 375px (measured); screenshots in `docs/screenshots/` |
 | Browser console | ✅ | No errors |
-| Private GitHub repo + push | ⏳ | Needs the repo URL from you |
+| Private GitHub repo + push | ✅ | Pushed `main` to github.com/rishabhsinghcs26/campusproof; the repo URL returns 404 without sign-in (private) |
+| Setup tested on a second laptop | ⏳ | Follow README "Set up on a new laptop" on the second laptop |
 
 **Preview URLs** (server running): `/` · `/college/northfield` (full page) · `/college/kestrel` (empty states: no claims or voice yet) · `/check` · `/decide` · `/method` (placeholders for later milestones)
 
