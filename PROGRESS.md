@@ -6,6 +6,12 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 
 **M0 is done and pushed** to the private repo github.com/rishabhsinghcs26/campusproof. Nothing beyond M0 was built. M1 waits for your approval and the event's pre-building rule.
 
+**Status: all requested work is finished, committed and pushed. I stopped here.** Waiting for you on:
+1. Approval of M0 and V1–V10.
+2. A1–A12.
+3. The pre-building rule.
+4. The 3 featured colleges.
+
 ### What was built
 - **Project setup:** Python 3.12 venv, pinned `requirements.txt`, `.env` (ignored by git), `CLAUDE.md`, `DECISIONS.md`, this file, and `README.md` with "Set up on a new laptop".
 - **Database:** the full schema (13 tables) and the Source Registry (13 rows). `tools\setup_db.py` creates and fills the database in one command; `--reset` rebuilds it.
@@ -14,6 +20,13 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
   - Home: headline, search with live suggestions, featured cards.
   - College page: claim card, Placement Reality, Student Voice, photo mosaic with pop-in, Sources.
 - **For teammates:** the NIRF data-entry template, `data/official/_template.json`.
+- **Written while you were away:**
+  - NIRF entry guide: `data/official/README.md`.
+  - Google Form questions: `docs/google_form.md`.
+  - Demo script: `docs/demo_script.md`.
+  - Judge Q&A: `docs/judge_qa.md`.
+
+  See the table at the end of this summary.
 
 ### How to open the preview
 From `D:\CampusProof` in PowerShell:
@@ -62,6 +75,7 @@ powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
 - **A9:** Students choose their stance themselves in the form (no AI for counts).
 - **A10:** Free-text answers are limited to 300 characters and are optional.
 - **A11:** The demo script uses [placeholders] for real numbers, and splits the work between a Speaker and a Driver.
+- **A12:** Judge Q&A adds 4 likely follow-ups; the sustainability answer is for the team to agree.
 
 **Approved with the Phase 1 plan:** P1 darker chip-text shades (AA contrast) · P2 "Last checked" wording · P3 "B.Tech (all branches) · UG 4-year" label · P4 "Students say" shows counts · P5 schema written in M0.
 
@@ -76,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
 | `data/official/README.md`: NIRF entry guide for teammates + worked example (fictional Northfield) | ✅ | Example checked by script: valid JSON, same fields as `_template.json`, same figures as the preview. Reading a real NIRF PDF automatically was blocked by nirfindia.org (403), so column names follow published descriptions and the guide says "names may vary slightly" |
 | `docs/google_form.md`: student review form questions + consent | ✅ | 9 questions in 3 sections, settings that keep it anonymous, exact consent line, and how answers map into `voice_items`. **Before publishing:** fill in the college list (Q1) and the [team contact] in the consent line |
 | `docs/demo_script.md`: 4-minute demo (spec §12) | ✅ | Six parts timed to 3:40 plus a 20 s buffer, with Speaker and Driver roles, exact lines, a judge hands-on moment, words to avoid, a pre-stage checklist and fallbacks. Real figures are **[placeholders]** until M1 data exists |
-| `docs/judge_qa.md`: answers to spec §13 in simple words | ⏳ | |
+| `docs/judge_qa.md`: answers to spec §13 in simple words | ✅ | All 10 questions, each with a one-line answer plus a short spoken version, and notes on when an answer becomes true (M1, M3–M4). Adds 4 likely follow-ups (SDGs, why B.Tech, disputes, sustainability; the last is marked for the team to agree) |
 
 ## M0: Setup + design preview (24 Nov 2026)
 
