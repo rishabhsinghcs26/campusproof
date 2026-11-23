@@ -1,0 +1,11 @@
+{# Tags: small, muted, never alarming (spec §9.5).
+   origin_tag() is the ONE place that decides whether something shows "Sample",
+   so sample data can never appear without its tag. #}
+
+{% macro tag(text, kind="") -%}
+<span class="tag{% if kind %} tag--{{ kind }}{% endif %}">{{ text }}</span>
+{%- endmacro %}
+
+{% macro origin_tag(data_origin) -%}
+{% if data_origin == "SAMPLE" %}<span class="tag tag--sample" title="Made up for the demo, not real data">Sample</span>{% endif %}
+{%- endmacro %}

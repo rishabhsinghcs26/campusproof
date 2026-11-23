@@ -1,0 +1,20 @@
+{# The big Home search bar (spec §9.5). Works without JavaScript: the form submits to
+   /search. With JavaScript, static/js/search.js shows instant suggestions. #}
+{% from "components/icons.html" import icon %}
+
+{% macro search_bar(value="") -%}
+<form class="search" action="/search" method="get" role="search" data-search>
+  <label class="visually-hidden" for="search-input">Search a college or paste a claim</label>
+  <div class="search__field">
+    {{ icon("search", "search__icon") }}
+    <input id="search-input" class="search__input" type="text" name="q" value="{{ value }}"
+           placeholder="Search a college or paste a claim…"
+           autocomplete="off" spellcheck="false" enterkeyhint="search"
+           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results">
+  </div>
+  <div class="search__panel" hidden>
+    <ul class="search__results" id="search-results" role="listbox" aria-label="Suggestions"></ul>
+    <p class="search__note" hidden></p>
+  </div>
+</form>
+{%- endmacro %}

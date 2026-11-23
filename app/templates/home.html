@@ -1,0 +1,31 @@
+{# S1 Home: a headline, one big search bar and a few featured colleges. Nothing else. #}
+{% extends "base.html" %}
+{% from "components/search_bar.html" import search_bar %}
+{% from "components/cards.html" import college_card %}
+{% from "components/section_head.html" import section_head %}
+
+{% block title %}CampusProof: don't trust the brochure, trust the evidence{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">
+      <span class="hero__line">Don’t trust the brochure.</span>
+      <span class="hero__line">Trust the evidence.</span>
+    </h1>
+    <p class="hero__sub">Claims, official data and student voices, side by side.</p>
+    {{ search_bar(no_match) }}
+    {% if no_match %}<p class="hero__sub" role="status">No college matches “{{ no_match }}” yet.</p>{% endif %}
+  </div>
+</section>
+
+<section class="section container featured" aria-labelledby="featured-title">
+  {# All featured colleges in the preview are fictional, so the section carries one Sample tag (R6). #}
+  {{ section_head("Featured colleges", "featured-title", data_origin=shared_origin(featured)) }}
+  <div class="card-grid">
+    {% for college in featured %}{{ college_card(college, loop.index0) }}{% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/search.js" defer></script>{% endblock %}

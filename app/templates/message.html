@@ -1,0 +1,14 @@
+{# A calm one-message page: screens not built yet, or a college we don't have.
+   Empty states are one sentence plus a way forward (spec §9.5). #}
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · CampusProof{% endblock %}
+
+{% block content %}
+<section class="container empty-state">
+  <h1 class="empty-state__title">{{ title }}</h1>
+  <p class="empty-state__text">{{ text }}</p>
+  {% if query %}<p class="empty-state__text">You typed: “{{ query }}”</p>{% endif %}
+  <a class="empty-state__action" href="/">Back to search</a>
+</section>
+{% endblock %}

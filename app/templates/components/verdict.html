@@ -1,0 +1,20 @@
+{# Verdict chip and confidence tag (spec §9.5, decision R5).
+   verdict is one of SUPPORTED, PARTLY_SUPPORTED, CONFLICTING, UNVERIFIED. #}
+{% from "components/icons.html" import icon %}
+
+{% macro verdict_chip(verdict) -%}
+<span class="verdict verdict--{{ verdict | lower }}">
+  {{ icon(verdict | lower, "verdict__icon") }}{{ config.VERDICT_LABELS[verdict] }}
+</span>
+{%- endmacro %}
+
+{# Confidence is shown only for Supported / Partly supported / Conflicting.
+   An Unverified card shows its reason instead (decision R5). #}
+{% macro confidence_tag(verdict, confidence, reasons) -%}
+{% if verdict != "UNVERIFIED" and confidence %}
+<details class="confidence">
+  <summary>{{ config.CONFIDENCE_LABELS[confidence] }}</summary>
+  <ul>{% for reason in reasons %}<li class="tag">{{ reason }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+{%- endmacro %}

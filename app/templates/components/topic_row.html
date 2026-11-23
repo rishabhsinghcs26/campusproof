@@ -1,0 +1,52 @@
+{# Student Voice topic row and quote card (spec §9.5, §6.6).
+   topic comes from app/voice.py prepare_topic(): it already knows whether there is
+   enough data, the headline ("14 of 19 strict") and which quotes are "Older". #}
+{% from "components/icons.html" import icon %}
+{% from "components/tags.html" import tag, origin_tag %}
+{% from "components/stance.html" import stance_bar, stance_legend %}
+
+{% macro quote_card(quote) -%}
+<figure class="quote-card">
+  <blockquote class="quote-card__text">“{{ quote.excerpt }}”</blockquote>
+  <figcaption class="quote-card__meta">
+    <span class="stance-word"><i class="dot stance--{{ quote.stance }}"></i>{{ quote.stance_word | capitalize }}</span>
+    {# A sample quote never names a real platform (decision I9). #}
+    <span class="quote-card__source">{{ icon("quote") }}{% if quote.platform == "SAMPLE" %}Sample quote{% else %}{{ quote.platform | title }}{% endif %} · {{ quote.year }}</span>
+    {% if quote.is_older %}{{ tag("Older") }}{% endif %}
+    {% if quote.url %}<a href="{{ quote.url }}" target="_blank" rel="noopener">View original</a>{% endif %}
+  </figcaption>
+</figure>
+{%- endmacro %}
+
+{# show_origin: true when this topic's origin differs from the rest of the section (R6). #}
+{% macro topic_row(topic, show_origin=false) -%}
+{% if topic.enough_data %}
+<details class="topic-row" id="voice-{{ topic.topic | lower }}">
+  <summary class="topic-row__summary">
+    <span class="topic-row__name">{{ topic.name }} {% if show_origin %}{{ origin_tag(topic.data_origin) }}{% endif %}</span>
+    {{ stance_bar(topic, topic.words) }}
+    <span class="topic-row__headline">
+      {%- if topic.headline -%}
+        <strong>{{ topic.headline.count }} of {{ topic.headline.total }}</strong> {{ topic.headline.word }}
+      {%- else -%}
+        Mixed views · <strong>{{ topic.mentions }}</strong> mentions
+      {%- endif -%}
+    </span>
+    <span class="topic-row__meta">{{ topic.detailed }} detailed · {{ year_range(topic.year_min, topic.year_max) }}</span>
+    {{ icon("chevron", "topic-row__chevron") }}
+  </summary>
+  <div class="topic-row__body">
+    {{ stance_legend(topic, topic.words) }}
+    <div class="quote-grid">
+      {% for quote in topic.quotes %}{{ quote_card(quote) }}{% endfor %}
+    </div>
+  </div>
+</details>
+{% else %}
+{# Below the threshold we say so plainly instead of guessing (P7). #}
+<div class="topic-row topic-row--empty" id="voice-{{ topic.topic | lower }}">
+  <span class="topic-row__name">{{ topic.name }} {% if show_origin %}{{ origin_tag(topic.data_origin) }}{% endif %}</span>
+  <span class="topic-row__empty">Not enough data · {{ topic.mentions }} mention{{ "s" if topic.mentions != 1 }}</span>
+</div>
+{% endif %}
+{%- endmacro %}

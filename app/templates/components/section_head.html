@@ -1,0 +1,13 @@
+{# Section heading: title, optional one-line meta, optional tag on the right.
+   A label shared by the whole section (e.g. "Sample") goes here once, not on every row (R6). #}
+{% from "components/tags.html" import origin_tag %}
+
+{% macro section_head(title, title_id, meta="", data_origin="") -%}
+<div class="section-head">
+  <div class="section-head__titles">
+    <h2 class="section-title" id="{{ title_id }}">{{ title }}</h2>
+    {% if meta %}<p class="section-meta">{{ meta }}</p>{% endif %}
+  </div>
+  {% if data_origin %}<div class="section-head__aside">{{ origin_tag(data_origin) }}</div>{% endif %}
+</div>
+{%- endmacro %}

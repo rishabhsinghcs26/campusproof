@@ -1,0 +1,8 @@
+# CampusProof AI: Python packages (install with:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt)
+# Exact versions so every laptop runs the same code.
+fastapi==0.165.0                  # web framework (routes)
+uvicorn==0.54.0                   # server that runs the FastAPI app
+Jinja2==3.1.6                     # HTML templates
+mysql-connector-python==26.10.0   # talks to MySQL with plain SQL (no ORM)
+python-dotenv==1.2.4              # reads settings and secrets from .env

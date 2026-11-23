@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- SAMPLE illustration (not a real photo): a generic library with columns. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DCE7EC"/>
+      <stop offset="1" stop-color="#F5F7F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="84" cy="62" r="22" fill="#F7EFDF"/>
+  <path d="M0 220 C90 204 170 214 240 212 S350 204 400 214 V300 H0Z" fill="#D3E1E7"/>
+  <rect y="244" width="400" height="56" fill="#D7E5DF"/>
+  <polygon points="70,128 200,88 330,128" fill="#8FA8BA"/>
+  <rect x="70" y="128" width="260" height="12" fill="#A9BECC"/>
+  <rect x="80" y="140" width="240" height="88" fill="#C3D3DD"/>
+  <g fill="#E6EEF2">
+    <rect x="92" y="140" width="12" height="88"/>
+    <rect x="120" y="140" width="12" height="88"/>
+    <rect x="148" y="140" width="12" height="88"/>
+    <rect x="176" y="140" width="12" height="88"/>
+    <rect x="212" y="140" width="12" height="88"/>
+    <rect x="240" y="140" width="12" height="88"/>
+    <rect x="268" y="140" width="12" height="88"/>
+    <rect x="296" y="140" width="12" height="88"/>
+  </g>
+  <rect x="188" y="172" width="24" height="56" rx="2" fill="#8FA8BA"/>
+  <rect x="70" y="228" width="260" height="8" fill="#B2C6D3"/>
+  <rect x="58" y="236" width="284" height="8" fill="#C3D3DD"/>
+  <circle cx="200" cy="112" r="6" fill="#EEF4F7"/>
+  <rect x="28" y="216" width="4" height="30" fill="#8C9AA6"/>
+  <ellipse cx="30" cy="204" rx="20" ry="24" fill="#7AB3AD"/>
+  <rect x="368" y="220" width="4" height="26" fill="#8C9AA6"/>
+  <ellipse cx="370" cy="208" rx="18" ry="22" fill="#8FC2BC"/>
+  <rect x="150" y="262" width="100" height="6" rx="3" fill="#EEF2EE"/>
+</svg>

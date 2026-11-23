@@ -1,0 +1,64 @@
+{
+  "_read_me": "Copy this file to <college-slug>.json (e.g. gla-university.json). Fill it from ONE NIRF PDF. Use null when the PDF does not report a value. Never estimate. See docs/nirf-data-entry.md.",
+
+  "college": {
+    "slug": "",
+    "name": "",
+    "city": "",
+    "state": "",
+    "type": "PRIVATE or GOVERNMENT",
+    "website_url": ""
+  },
+
+  "nirf_source": {
+    "name": "Institution's NIRF submission, <ranking year>, Engineering category",
+    "pdf_url": "",
+    "ranking_year": 2025,
+    "category": "Engineering",
+    "captured_at": "YYYY-MM-DD"
+  },
+
+  "program": {
+    "name": "B.Tech",
+    "nirf_table_label": "UG [4 Years Program(s)]"
+  },
+
+  "placements": [
+    {
+      "graduating_year": "2021-22",
+      "graduating_in_min_time": null,
+      "placed": null,
+      "median_salary_inr": null,
+      "higher_studies": null,
+      "pdf_page": null
+    },
+    {
+      "graduating_year": "2022-23",
+      "graduating_in_min_time": null,
+      "placed": null,
+      "median_salary_inr": null,
+      "higher_studies": null,
+      "pdf_page": null
+    },
+    {
+      "graduating_year": "2023-24",
+      "graduating_in_min_time": null,
+      "placed": null,
+      "median_salary_inr": null,
+      "higher_studies": null,
+      "pdf_page": null
+    }
+  ],
+
+  "fees": {
+    "annual_tuition_inr": null,
+    "academic_year": "2025-26",
+    "source_name": "College fee page",
+    "source_url": "",
+    "captured_at": "YYYY-MM-DD",
+    "other_fees_note": ""
+  },
+
+  "entered_by": "",
+  "checked_by": ""
+}

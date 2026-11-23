@@ -1,0 +1,45 @@
+{# Shared page frame: top bar, main content, footer. Every page extends this. #}
+{% from "components/icons.html" import logo_mark %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusProof{% endblock %}</title>
+  <meta name="description" content="Claims, official data and student voices: side by side, each with a source and a year.">
+  {# Tells the CSS that JavaScript is on, so pop-in tiles may start hidden. #}
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="wordmark" href="/" aria-label="CampusProof home">{{ logo_mark() }}CampusProof</a>
+      <nav class="topbar__nav" aria-label="Main">
+        <a href="/check">Check a claim</a>
+        <a href="/decide">Help me decide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__primary">Demo includes sample data where marked · <a href="/method">Sources &amp; Method</a></p>
+      <p class="footer__disclaimer">CampusProof shows evidence, not verdicts on institutions. Confidence reflects source quality, recency and completeness, not a guarantee of truth.</p>
+      <p>Team ERROR 404 · GLA University · Solve-a-Thon 2026</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/photos.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

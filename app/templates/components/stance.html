@@ -1,0 +1,23 @@
+{# Stance bar and legend for Student Voice (decision R4: calm colours, always with words).
+   counts: a dict with positive / mixed / negative numbers.
+   words:  the words for this topic, e.g. {"positive": "lenient", "mixed": "mixed", "negative": "strict"}.
+   Order is always positive, mixed, negative, so bars can be compared across topics. #}
+
+{% macro stance_bar(counts, words) -%}
+{%- set order = ["positive", "mixed", "negative"] -%}
+<span class="stance-bar" role="img"
+      aria-label="{% for s in order %}{{ counts[s] }} {{ words[s] }}{% if not loop.last %}, {% endif %}{% endfor %}">
+  {%- for s in order if counts[s] > 0 %}
+  <span class="stance-bar__seg stance--{{ s }}" style="flex-grow: {{ counts[s] }}"></span>
+  {%- endfor %}
+</span>
+{%- endmacro %}
+
+{% macro stance_legend(counts, words) -%}
+{%- set order = ["positive", "mixed", "negative"] -%}
+<p class="stance-legend" aria-hidden="true">
+  {%- for s in order %}
+  <span><i class="dot stance--{{ s }}"></i>{{ counts[s] }} {{ words[s] }}</span>
+  {%- endfor %}
+</p>
+{%- endmacro %}

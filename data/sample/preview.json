@@ -1,0 +1,167 @@
+{
+  "_read_me": "SAMPLE DATA for the M0 design preview. Every college, number, quote and source below is made up, and every item has data_origin SAMPLE so the pages show a Sample tag. Real NIRF data replaces this in M1/M2.",
+  "last_checked": "2026-11-24",
+  "colleges": [
+    {
+      "slug": "northfield",
+      "name": "Northfield Institute of Technology",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "type": "PRIVATE",
+      "programs": ["B.Tech"],
+      "is_featured": true,
+      "data_origin": "SAMPLE",
+      "photo": "/static/img/sample/campus-main.svg",
+      "tuition": {"annual_tuition": 190000, "academic_year": "2025-26", "source_name": "College fee page", "data_origin": "SAMPLE"},
+
+      "claims": [
+        {
+          "raw_text": "Highest package ₹50 LPA",
+          "data_origin": "SAMPLE",
+          "college_says": {"value": 5000000, "label": "highest package", "source_name": "College website", "year": "2025"},
+          "official": {
+            "value": 620000, "label": "median salary of placed graduates",
+            "numerator": 412, "denominator": 780,
+            "program": "B.Tech", "academic_year": "2023-24",
+            "source_name": "Institution's NIRF submission"
+          },
+          "students": {"topic": "PLACEMENTS", "mentions": 11, "positive": 3, "mixed": 2, "negative": 6, "year_min": 2022, "year_max": 2025},
+          "verdict": "UNVERIFIED",
+          "confidence": null,
+          "reasons": [],
+          "why": "Official data reports the median, not the highest package."
+        }
+      ],
+
+      "placements": {
+        "data_origin": "SAMPLE",
+        "program_label": "B.Tech (all branches) · UG 4-year",
+        "source_name": "Institution's NIRF submission",
+        "ranking_year": 2025,
+        "years": [
+          {"academic_year": "2021-22", "graduating": 742, "placed": 356, "median_salary": 540000, "higher_studies": null},
+          {"academic_year": "2022-23", "graduating": 765, "placed": 389, "median_salary": 580000, "higher_studies": 29},
+          {"academic_year": "2023-24", "graduating": 780, "placed": 412, "median_salary": 620000, "higher_studies": 38}
+        ]
+      },
+
+      "voice_topics": [
+        {
+          "topic": "PLACEMENTS", "data_origin": "SAMPLE",
+          "mentions": 11, "positive": 3, "mixed": 2, "negative": 6, "detailed": 5,
+          "year_min": 2022, "year_max": 2025,
+          "quotes": [
+            {"excerpt": "Most offers in our batch came from three mass recruiters at 3.5 to 4.5 LPA. The 50 LPA offer was a single student.",
+             "stance": "negative", "year": 2025, "platform": "SAMPLE", "url": null},
+            {"excerpt": "The training cell runs mock interviews from third year. Around half my CSE friends had an offer before the final semester.",
+             "stance": "positive", "year": 2024, "platform": "SAMPLE", "url": null}
+          ]
+        },
+        {
+          "topic": "ATTENDANCE", "data_origin": "SAMPLE",
+          "mentions": 19, "positive": 2, "mixed": 3, "negative": 14, "detailed": 8,
+          "year_min": 2021, "year_max": 2025,
+          "quotes": [
+            {"excerpt": "75% biometric attendance is enforced strictly. Two friends were detained from end-sem exams over a few missed lectures.",
+             "stance": "negative", "year": 2024, "platform": "SAMPLE", "url": null},
+            {"excerpt": "Strict on paper, but medical leave is accepted if you submit the form within a week.",
+             "stance": "mixed", "year": 2021, "platform": "SAMPLE", "url": null}
+          ]
+        },
+        {
+          "topic": "HOSTEL", "data_origin": "SAMPLE",
+          "mentions": 3, "positive": 1, "mixed": 1, "negative": 1, "detailed": 1,
+          "year_min": 2023, "year_max": 2025,
+          "quotes": []
+        }
+      ],
+
+      "photos": [
+        {"path": "/static/img/sample/campus-main.svg",    "category": "Main building", "alt": "Sample illustration of a main building",  "platform": "SAMPLE", "data_origin": "SAMPLE"},
+        {"path": "/static/img/sample/campus-library.svg", "category": "Library",       "alt": "Sample illustration of a library",        "platform": "SAMPLE", "data_origin": "SAMPLE"},
+        {"path": "/static/img/sample/campus-hostel.svg",  "category": "Hostel",        "alt": "Sample illustration of hostel blocks",    "platform": "SAMPLE", "data_origin": "SAMPLE"},
+        {"path": "/static/img/sample/campus-labs.svg",    "category": "Labs",          "alt": "Sample illustration of a lab building",   "platform": "SAMPLE", "data_origin": "SAMPLE"},
+        {"path": "/static/img/sample/campus-green.svg",   "category": "Campus green",  "alt": "Sample illustration of a campus lawn",     "platform": "SAMPLE", "data_origin": "SAMPLE"}
+      ],
+
+      "sources": [
+        {"kind": "Official",    "name": "Institution's NIRF submission, Engineering", "year": "2025",          "url": null, "data_origin": "SAMPLE"},
+        {"kind": "Institution", "name": "College fee page",                           "year": "2025–26",       "url": null, "data_origin": "SAMPLE"},
+        {"kind": "Institution", "name": "College website, headline claim",            "year": "Captured 2025", "url": null, "data_origin": "SAMPLE"},
+        {"kind": "Students",    "name": "Student mentions",                           "year": "2021–2025",     "url": null, "data_origin": "SAMPLE"}
+      ]
+    },
+
+    {
+      "slug": "kestrel",
+      "name": "Kestrel University",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "type": "PRIVATE",
+      "programs": ["B.Tech"],
+      "is_featured": true,
+      "data_origin": "SAMPLE",
+      "photo": "/static/img/sample/campus-labs.svg",
+      "tuition": {"annual_tuition": 165000, "academic_year": "2025-26", "source_name": "College fee page", "data_origin": "SAMPLE"},
+      "placements": {
+        "data_origin": "SAMPLE",
+        "program_label": "B.Tech (all branches) · UG 4-year",
+        "source_name": "Institution's NIRF submission",
+        "ranking_year": 2025,
+        "years": [
+          {"academic_year": "2021-22", "graduating": 1210, "placed": 498, "median_salary": 450000, "higher_studies": 41},
+          {"academic_year": "2022-23", "graduating": 1254, "placed": 541, "median_salary": 460000, "higher_studies": 37},
+          {"academic_year": "2023-24", "graduating": 1302, "placed": 566, "median_salary": 480000, "higher_studies": 52}
+        ]
+      }
+    },
+
+    {
+      "slug": "riverbend",
+      "name": "Riverbend Government Engineering College",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "type": "GOVERNMENT",
+      "programs": ["B.Tech"],
+      "is_featured": true,
+      "data_origin": "SAMPLE",
+      "photo": "/static/img/sample/campus-library.svg",
+      "tuition": {"annual_tuition": 98000, "academic_year": "2025-26", "source_name": "College fee page", "data_origin": "SAMPLE"},
+      "placements": {
+        "data_origin": "SAMPLE",
+        "program_label": "B.Tech (all branches) · UG 4-year",
+        "source_name": "Institution's NIRF submission",
+        "ranking_year": 2025,
+        "years": [
+          {"academic_year": "2021-22", "graduating": 402, "placed": 291, "median_salary": 640000, "higher_studies": 35},
+          {"academic_year": "2022-23", "graduating": 415, "placed": 309, "median_salary": 680000, "higher_studies": 31},
+          {"academic_year": "2023-24", "graduating": 420, "placed": 322, "median_salary": 710000, "higher_studies": 40}
+        ]
+      }
+    },
+
+    {
+      "slug": "northgate",
+      "name": "Northgate College of Engineering",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "type": "PRIVATE",
+      "programs": ["B.Tech"],
+      "is_featured": false,
+      "data_origin": "SAMPLE",
+      "photo": "/static/img/sample/campus-hostel.svg"
+    },
+
+    {
+      "slug": "eastbrook",
+      "name": "Eastbrook Institute of Technology",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "type": "PRIVATE",
+      "programs": ["B.Tech"],
+      "is_featured": false,
+      "data_origin": "SAMPLE",
+      "photo": "/static/img/sample/campus-green.svg"
+    }
+  ]
+}

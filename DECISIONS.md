@@ -1,0 +1,60 @@
+# Decisions log
+
+Newest first. "Rishabh" = decided by Rishabh. "Internal" = small technical choice made while building, explained so it can be defended to judges.
+
+## 24 Nov 2026: Milestone M0
+
+### Decided by Rishabh (Phase 1 questions)
+| # | Decision | Why |
+|---|---|---|
+| R1 | The design preview uses **fictional colleges** (e.g. "Northfield Institute of Technology"), tagged Sample. | A screenshot of a real college with invented numbers could travel without its tag. |
+| R2 | Preview photos are **neutral illustrated tiles** captioned "Sample photo". Real photos come in M6. | We never invent photos of a real place. |
+| R3 | "Check a claim" and "Help me decide" sit **only in the top bar**. | The home hero keeps one main action: the search bar. |
+| R4 | Stance bars use **calm colours**: teal = positive, light grey = mixed, dark slate = negative, always with a text label. | Red stays reserved for CONFLICTING (spec §9.2). Student opinions should never look alarming. |
+| R5 | **Unverified cards show the reason only, with no confidence level.** Confidence appears only on Supported, Partly supported and Conflicting. | Confidence means "how strong is the evidence behind this verdict". When there is no comparable evidence it has no meaning. |
+| R6 | **Shared labels appear once per section**; an item gets its own label only where it differs. Every tile keeps its year. | Avoids repeating the same label on every row while every figure still shows its year and source. |
+| R7 | Pre-building rule unknown. M0 is built now; Rishabh confirms the event rule before M1. | |
+
+### Approved with the Phase 1 plan
+| # | Decision | Why |
+|---|---|---|
+| P1 | Verdict colours stay exactly as in the spec for dots, bars and borders. **Chip label text uses a darker shade of each** (`--supported-text` etc.). | The spec colours used as small text measure 2.8:1 to 4.3:1. WCAG AA needs 4.5:1, which the spec itself requires (§9.2). |
+| P2 | College header says **"Last checked 24 Nov 2026"** instead of "Data as of". | Each figure keeps its own year (e.g. 2023–24). "Data as of Nov 2026" next to it looks like a contradiction. |
+| P3 | NIRF figures are labelled **"B.Tech (all branches) · UG 4-year"**, taken from the Engineering-category submission. | NIRF reports UG 4-year as one block, not by branch. University-category PDFs can include other 4-year programs. |
+| P4 | "Students say" on a claim card shows **counts** (e.g. "11 mentions · 6 negative"), not a free-text judgement. | Counts can be checked; an AI phrase like "mostly mass recruiters" cannot. |
+| P5 | The full §7 schema and the §5.1 Source Registry are written in M0. | The one-command setup script needs real SQL to load. NIRF numbers still come in M1. |
+
+### Made while building M0: visible, Rishabh to confirm or veto
+| # | Decision | Why |
+|---|---|---|
+| V1 | Student Voice in the preview shows **three** topic rows (Placements, Attendance, Hostel), not two. | The claim card says "11 mentions of placements". Without a Placements row the same page would contradict itself. Attendance is the spec's demo example; Hostel shows "Not enough data". |
+| V2 | Official figures keep up to **two decimals** (₹1.65 L, ₹0.98 L) and are never rounded to one. | The first build showed ₹98,000 as "₹1 L". An evidence product must not change a number by formatting it. |
+| V3 | On phones narrower than 420px, "Check a claim · Help me decide" sit on a **second row** under the wordmark. | At 375px they did not fit and the whole page scrolled sideways. A second row keeps the brand and both links with no menu. |
+| V4 | People who set "reduce motion" on their device see photo tiles **instantly** (no scale, no fade). | Calmer than the spec's "fade only"; also lets headless screenshots capture finished tiles. |
+| V5 | On Home, "Featured colleges" is a 22px heading, not 32px. | The headline and search bar should lead. |
+| V6 | Each photo tile's caption carries its own credit ("Library · Sample photo"); the Photos section has no separate tag. | Real photos each need their own credit and licence (e.g. Wikimedia), so credit is always per photo. |
+
+### Pending (decide at the milestone)
+- M3: precedence for highest-package claims, and the rule for a different-year claim whose value differs by more than 5% (see plan §2A items 1–2).
+- M5: what "Help me decide" shows when fewer than two colleges pass the filters.
+
+### Internal
+| # | Decision | Why |
+|---|---|---|
+| I1 | The project root is `D:\CampusProof` itself; there is no nested `campusproof/` folder. | Shorter paths; same layout as spec §8. |
+| I2 | `requirements.txt` pins only the five packages we import, at exact versions. | Easy to read and explain; same versions on every laptop. |
+| I3 | Inter is bundled as one variable font file (`inter-latin-wght-normal.woff2`, 48 KB, from Fontsource via jsDelivr, SIL OFL licence in `app/static/fonts/OFL.txt`). | Works offline at the venue; one file covers every weight. |
+| I4 | Commands call `.venv\Scripts\python.exe` directly instead of "activating" the venv. | Windows blocks activation scripts by default; this always works. |
+| I5 | The M0 preview reads `data/sample/preview.json`. Templates receive plain dicts, so in M2 only the data source changes (JSON → MySQL), not the templates. | Design work is reused, not thrown away. |
+| I6 | `sources` gets `college_id` (NULL for registry rows) and `is_registry`. `data_origin` may be NULL **only** on registry rows; a CHECK constraint enforces this. | A registry row ("NIRF submissions") describes a *kind* of source. A document row ("GLA NIRF 2025 PDF") is the actual page a number came from. |
+| I7 | `data_origin` gains `COMMONS` (licensed Wikimedia photo) and `USER` (claim typed by the person using the app). | The six spec labels had no honest label for either. |
+| I8 | `colleges` gets `data_origin` too. | A sample college must never pass as a real one. |
+| I9 | `voice_items.platform` and `photos.platform` include `SAMPLE`. | Sample quotes must never say "Reddit" or "YouTube"; that would invent a source. |
+| I10 | Money is stored in rupees per year (DECIMAL). It is shown as "₹6.2 LPA" or "₹1.9 L" only in templates. Academic years are stored as text `2023-24` and shown as `2023–24`. | One unit in the database means no conversion mistakes; formatting stays in one place (`app/formatting.py`). |
+| I11 | `tools/setup_db.py` splits SQL files into statements itself instead of using the connector's multi-statement mode. | The splitter is ~20 readable lines and works the same on every connector version. |
+| I12 | `setup_db.py` without `--reset` refuses to touch a database that already has tables. | Running it twice by accident must never duplicate or wipe data. |
+| I13 | The Home card's median is computed from the college's Placement Reality data (latest reported year), never stored separately. | The card and the college page can never disagree. |
+| I14 | Money is formatted with a non-breaking space ("₹6.2 LPA"). | A figure never splits across two lines on a phone. |
+| I15 | Pop-in uses the CSS `scale` and `opacity` properties, not `transform`. Hover lift uses `translate`. | The two effects don't fight each other. |
+| I16 | Search suggestions are built with `textContent`, never `innerHTML`. | Whatever someone types can't inject HTML into the page. |
+| I17 | `tools/take_screenshots.ps1` saves laptop and phone PNGs with headless Edge into `docs/screenshots/`. | Repeatable screenshots for review and for the pitch deck. |

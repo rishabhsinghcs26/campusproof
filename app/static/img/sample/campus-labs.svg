@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- SAMPLE illustration (not a real photo): a generic glass lab building. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D7E6EA"/>
+      <stop offset="1" stop-color="#F3F7F8"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4F0F1"/>
+      <stop offset="1" stop-color="#CFE3E4"/>
+    </linearGradient>
+    <pattern id="mullion" x="104" width="24" height="10" patternUnits="userSpaceOnUse">
+      <rect width="3" height="10" fill="#B2C6D3"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="72" cy="66" r="24" fill="#F7EFDF"/>
+  <path d="M0 218 C100 202 180 210 260 208 S360 202 400 210 V300 H0Z" fill="#D3E1E7"/>
+  <rect y="240" width="400" height="60" fill="#D7E5DF"/>
+  <rect x="90" y="110" width="220" height="130" fill="#B2C6D3"/>
+  <rect x="104" y="124" width="192" height="100" fill="url(#glass)"/>
+  <rect x="104" y="124" width="192" height="100" fill="url(#mullion)"/>
+  <rect x="104" y="172" width="192" height="4" fill="#B2C6D3"/>
+  <rect x="78" y="100" width="244" height="12" rx="2" fill="#8FA8BA"/>
+  <g fill="#A9BECC">
+    <polygon points="130,100 150,84 176,84 156,100"/>
+    <polygon points="186,100 206,84 232,84 212,100"/>
+    <polygon points="242,100 262,84 288,84 268,100"/>
+  </g>
+  <rect x="90" y="232" width="220" height="8" fill="#9CCBC6"/>
+  <rect x="44" y="214" width="4" height="28" fill="#8C9AA6"/>
+  <circle cx="46" cy="202" r="19" fill="#7AB3AD"/>
+  <rect x="352" y="210" width="4" height="32" fill="#8C9AA6"/>
+  <ellipse cx="354" cy="196" rx="20" ry="24" fill="#8FC2BC"/>
+  <polygon points="190,300 226,300 214,240 202,240" fill="#EEF2EE"/>
+</svg>

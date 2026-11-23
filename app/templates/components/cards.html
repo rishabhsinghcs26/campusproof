@@ -1,0 +1,58 @@
+{# College card (Home), metric tile (Placement Reality) and photo tile.
+   `index` sets --i, which staggers the pop-in animation by 80ms per item. #}
+{% from "components/tags.html" import tag %}
+
+{% macro college_card(college, index=0) -%}
+<a class="college-card pop-in" style="--i: {{ index }}" href="/college/{{ college.slug }}">
+  <div class="college-card__photo">
+    {% if college.photo %}<img src="{{ college.photo }}" alt="" loading="lazy">{% endif %}
+  </div>
+  <div class="college-card__body">
+    <h3 class="college-card__name">{{ college.name }}</h3>
+    <p class="college-card__meta">{{ college.city }}, {{ college.state }} · {{ college.type | title }}</p>
+    <dl class="figures">
+      <div class="figure">
+        <dt class="figure__label">Median salary</dt>
+        {% if college.key_median and college.key_median.value %}
+          <dd class="figure__value">{{ college.key_median.value | lpa }}</dd>
+          <dd class="figure__label">{{ college.key_median.academic_year | ay }}</dd>
+        {% else %}
+          <dd>{{ tag("Not reported") }}</dd>
+        {% endif %}
+      </div>
+      <div class="figure">
+        <dt class="figure__label">Tuition</dt>
+        {% if college.tuition %}
+          <dd class="figure__value">{{ college.tuition.annual_tuition | lakh }}<small> /yr</small></dd>
+          <dd class="figure__label">{{ college.tuition.academic_year | ay }}</dd>
+        {% else %}
+          <dd>{{ tag("Not reported") }}</dd>
+        {% endif %}
+      </div>
+    </dl>
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro metric_tile(year_text, value_text, detail="", latest=false) -%}
+<div class="card metric-tile{% if latest %} metric-tile--latest{% endif %}">
+  <p class="metric-tile__year">{{ year_text }}</p>
+  <p class="metric-tile__value">{{ value_text }}</p>
+  {% if detail %}<p class="metric-tile__detail">{{ detail }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{# Photos carry their own credit line, because every photo's source can differ (R6).
+   A sample tile's credit simply says "Sample photo". #}
+{% macro photo_tile(photo, index=0) -%}
+<li class="photo-tile pop-in" style="--i: {{ index }}">
+  <figure>
+    <img src="{{ photo.path }}" alt="{{ photo.alt }}" loading="lazy">
+    <figcaption>
+      <span>{{ photo.category }}</span>
+      {% if photo.platform == "SAMPLE" %}<span class="photo-tile__credit">Sample photo</span>
+      {% else %}<span class="photo-tile__credit">{{ photo.credit }}{% if photo.year %} · {{ photo.year }}{% endif %}</span>{% endif %}
+    </figcaption>
+  </figure>
+</li>
+{%- endmacro %}

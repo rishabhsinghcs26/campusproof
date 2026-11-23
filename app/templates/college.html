@@ -1,0 +1,152 @@
+{# S2 College page: header, Claim vs Evidence, Placement Reality, Student Voice, Photos, Sources.
+   Sections are separated by space, not lines. Each section states its source once (R6). #}
+{% extends "base.html" %}
+{% from "components/tags.html" import tag, origin_tag %}
+{% from "components/section_head.html" import section_head %}
+{% from "components/claim_card.html" import claim_card %}
+{% from "components/cards.html" import metric_tile, photo_tile %}
+{% from "components/topic_row.html" import topic_row %}
+
+{% block title %}{{ college.name }} · CampusProof{% endblock %}
+
+{% block content %}
+
+{# ---------- Header ---------- #}
+<header class="container college-head">
+  <div class="college-head__top">
+    <div>
+      <h1 class="college-head__name">{{ college.name }}</h1>
+      <p class="college-head__meta">{{ college.city }}, {{ college.state }} · {{ college.type | title }} · {{ college.programs | join(", ") }}</p>
+    </div>
+    {{ origin_tag(college.data_origin) }}
+  </div>
+  <dl class="fact-row">
+    <div class="fact">
+      <dt class="label">Tuition</dt>
+      {% if college.tuition %}
+        <dd class="fact__value">{{ college.tuition.annual_tuition | lakh }}<small> / year</small></dd>
+        <dd class="fact__source">{{ college.tuition.academic_year | ay }} · {{ college.tuition.source_name }}</dd>
+      {% else %}
+        <dd>{{ tag("Not reported") }}</dd>
+      {% endif %}
+    </div>
+    <div class="fact">
+      <dt class="label">Last checked</dt>
+      <dd class="fact__value">{{ last_checked | long_date }}</dd>
+    </div>
+  </dl>
+</header>
+
+{# ---------- Claim vs Evidence (the centrepiece) ---------- #}
+<section class="section container" aria-labelledby="claims-title">
+  {% set claims_origin = shared_origin(claims) %}
+  {{ section_head("Claim vs Evidence", "claims-title", data_origin=claims_origin) }}
+  <div class="stack">
+    {% for claim in claims %}
+      {{ claim_card(claim, show_origin=not claims_origin) }}
+    {% else %}
+      <p class="card empty-inline">No claims captured for this college yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{# ---------- Placement Reality ---------- #}
+{% set placements = college.placements %}
+<section class="section container" aria-labelledby="placements-title">
+  {% if placements %}
+    {{ section_head("Placement Reality", "placements-title",
+                    meta=placements.program_label ~ " · " ~ placements.source_name ~ ", " ~ placements.ranking_year,
+                    data_origin=placements.data_origin) }}
+
+    <p class="label tile-row__label">Median salary of placed graduates</p>
+    <div class="tile-row">
+      {% for year in placements.years %}
+        {{ metric_tile(year.academic_year | ay,
+                       (year.median_salary | lpa) if year.median_salary else "Not reported",
+                       ("median of " ~ year.placed ~ " placed") if year.placed else "",
+                       latest=loop.last) }}
+      {% endfor %}
+    </div>
+
+    <div class="placement-grid">
+      <div class="card">
+        <h3 class="card-title">Placed, of students graduating in minimum time</h3>
+        <ul class="bar-list">
+          {% for year in placements.years %}
+          <li class="bar-row">
+            <span class="bar-row__year">{{ year.academic_year | ay }}</span>
+            {% if year.placed and year.graduating %}
+              <span class="bar" role="img" aria-label="{{ year.placed }} of {{ year.graduating }} placed">
+                <span class="bar__fill" style="width: {{ share(year.placed, year.graduating) }}%"></span>
+              </span>
+              <span class="bar-row__value"><strong>{{ year.placed }}</strong> of {{ year.graduating }} · {{ percent(year.placed, year.graduating) }}</span>
+            {% else %}
+              <span>{{ tag("Not reported") }}</span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Went on to higher studies</h3>
+        <dl class="year-list">
+          {% for year in placements.years %}
+          <div>
+            <dt>{{ year.academic_year | ay }}</dt>
+            <dd>{% if year.higher_studies is not none %}{{ year.higher_studies }}{% else %}{{ tag("Not reported") }}{% endif %}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
+  {% else %}
+    {{ section_head("Placement Reality", "placements-title") }}
+    <p class="card empty-inline">Not reported yet. This fills in once the college's NIRF figures are entered.</p>
+  {% endif %}
+</section>
+
+{# ---------- Student Voice ---------- #}
+<section class="section container" aria-labelledby="voice-title">
+  {% if topics %}
+    {% set voice_origin = shared_origin(topics) %}
+    {{ section_head("Student Voice", "voice-title",
+                    meta="Based on " ~ voice_totals.mentions ~ " mentions, " ~ year_range(voice_totals.year_min, voice_totals.year_max),
+                    data_origin=voice_origin) }}
+    <div class="card topic-list">
+      {% for topic in topics %}{{ topic_row(topic, show_origin=not voice_origin) }}{% endfor %}
+    </div>
+  {% else %}
+    {{ section_head("Student Voice", "voice-title") }}
+    <p class="card empty-inline">Not enough data yet.</p>
+  {% endif %}
+</section>
+
+{# ---------- Photos ---------- #}
+{% if college.photos %}
+<section class="section container" aria-labelledby="photos-title">
+  {{ section_head("Photos", "photos-title") }}
+  <ul class="photo-grid">
+    {% for photo in college.photos %}{{ photo_tile(photo, loop.index0) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{# ---------- Sources ---------- #}
+{% if college.sources %}
+<section class="section container" aria-labelledby="sources-title">
+  {{ section_head("Sources", "sources-title", data_origin=shared_origin(college.sources)) }}
+  <ul class="card source-list">
+    {% for source in college.sources %}
+    <li class="source-row">
+      <span class="source-row__kind">{{ source.kind }}</span>
+      <span class="source-row__name">
+        {% if source.url %}<a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.name }}</a>{% else %}{{ source.name }}{% endif %}
+      </span>
+      <span class="source-row__year">{{ source.year }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- SAMPLE illustration (not a real photo): a generic main building. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9E6EE"/>
+      <stop offset="1" stop-color="#F4F7F9"/>
+    </linearGradient>
+    <pattern id="win" width="20" height="24" patternUnits="userSpaceOnUse">
+      <rect x="6" y="6" width="8" height="12" rx="1.5" fill="#EEF4F7"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="320" cy="70" r="26" fill="#F7EFDF"/>
+  <path d="M0 214 C70 196 130 204 200 210 S330 198 400 206 V300 H0Z" fill="#D3E1E7"/>
+  <rect y="236" width="400" height="64" fill="#D7E5DF"/>
+  <rect x="60" y="144" width="120" height="96" fill="#C3D3DD"/>
+  <rect x="60" y="144" width="120" height="96" fill="url(#win)"/>
+  <rect x="56" y="136" width="128" height="10" rx="2" fill="#A9BECC"/>
+  <rect x="220" y="144" width="120" height="96" fill="#C3D3DD"/>
+  <rect x="220" y="144" width="120" height="96" fill="url(#win)"/>
+  <rect x="216" y="136" width="128" height="10" rx="2" fill="#A9BECC"/>
+  <rect x="160" y="96" width="80" height="144" fill="#B2C6D3"/>
+  <rect x="160" y="96" width="80" height="96" fill="url(#win)"/>
+  <polygon points="152,98 200,64 248,98" fill="#8FA8BA"/>
+  <circle cx="200" cy="84" r="7" fill="#EEF4F7"/>
+  <path d="M188 240 V214 a12 12 0 0 1 24 0 V240Z" fill="#8FA8BA"/>
+  <polygon points="186,300 214,300 208,240 192,240" fill="#EEF2EE"/>
+  <rect x="33" y="214" width="4" height="24" fill="#8C9AA6"/>
+  <circle cx="35" cy="204" r="18" fill="#8FC2BC"/>
+  <rect x="363" y="210" width="4" height="28" fill="#8C9AA6"/>
+  <circle cx="365" cy="198" r="22" fill="#7AB3AD"/>
+  <circle cx="110" cy="254" r="11" fill="#A6CFCA"/>
+  <circle cx="290" cy="254" r="11" fill="#A6CFCA"/>
+</svg>

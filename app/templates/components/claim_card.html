@@ -1,0 +1,67 @@
+{# Claim card: the centrepiece (spec §9.5).
+   Three columns, each in its own colour:
+     College says  (neutral)   what the college claims
+     Official data (navy)      the institution's NIRF figure, with denominator and year
+     Students say  (teal)      counted mentions, never a free-text judgement (P4)
+   Then the verdict chip, confidence (not for Unverified, R5) and a one-line "why". #}
+{% from "components/verdict.html" import verdict_chip, confidence_tag %}
+{% from "components/stance.html" import stance_bar, stance_legend %}
+{% from "components/tags.html" import origin_tag %}
+
+{# show_origin: true when this card's origin differs from the rest of the section (R6). #}
+{% macro claim_card(claim, show_origin=false) -%}
+<article class="card claim-card">
+  <header class="claim-card__head">
+    <p class="label">Claim {% if show_origin %}{{ origin_tag(claim.data_origin) }}{% endif %}</p>
+    <blockquote class="claim-card__quote">“{{ claim.raw_text }}”</blockquote>
+  </header>
+
+  <div class="claim-card__columns">
+    {# --- College says --- #}
+    {% set says = claim.college_says %}
+    <section class="claim-col claim-col--college">
+      <h3 class="label claim-col__label">College says</h3>
+      <p class="claim-col__figure">{{ says.value | lpa }}</p>
+      <p class="claim-col__detail">{{ says.label }}</p>
+      <p class="claim-col__source">{{ says.source_name }} · {{ says.year }}</p>
+    </section>
+
+    {# --- Official data --- #}
+    {% set official = claim.official %}
+    <section class="claim-col claim-col--official">
+      <h3 class="label claim-col__label">Official data</h3>
+      {% if official %}
+        <p class="claim-col__figure">{{ official.value | lpa }}</p>
+        <p class="claim-col__detail">{{ official.label }}</p>
+        {% if official.denominator %}
+        <p class="claim-col__detail"><strong>{{ official.numerator }}</strong> of {{ official.denominator }} placed</p>
+        {% endif %}
+        <p class="claim-col__source">{{ official.source_name }} · {{ official.program }} · {{ official.academic_year | ay }}</p>
+      {% else %}
+        <p class="claim-col__detail muted">No comparable official figure</p>
+      {% endif %}
+    </section>
+
+    {# --- Students say --- #}
+    {% set students = claim.students %}
+    <section class="claim-col claim-col--students">
+      <h3 class="label claim-col__label">Students say</h3>
+      {% if students %}
+        <p class="claim-col__figure">{{ students.mentions }}</p>
+        <p class="claim-col__detail">mentions of {{ students.topic_name | lower }}</p>
+        {{ stance_bar(students, students.words) }}
+        {{ stance_legend(students, students.words) }}
+        <p class="claim-col__source"><a href="#voice-{{ students.topic | lower }}">Student Voice</a> · {{ year_range(students.year_min, students.year_max) }}</p>
+      {% else %}
+        <p class="claim-col__detail muted">Not enough data</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <footer class="claim-card__verdict">
+    {{ verdict_chip(claim.verdict) }}
+    {{ confidence_tag(claim.verdict, claim.confidence, claim.reasons) }}
+    <p class="claim-card__why">{{ claim.why }}</p>
+  </footer>
+</article>
+{%- endmacro %}

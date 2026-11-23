@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- SAMPLE illustration (not a real photo): generic hostel blocks. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DDE5EE"/>
+      <stop offset="1" stop-color="#F5F6F9"/>
+    </linearGradient>
+    <pattern id="win" width="20" height="24" patternUnits="userSpaceOnUse">
+      <rect x="5" y="6" width="10" height="11" rx="1.5" fill="#EEF4F7"/>
+      <rect x="3" y="19" width="14" height="2" fill="#A9BECC"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="330" cy="56" r="20" fill="#F7EFDF"/>
+  <path d="M0 222 C80 208 160 216 230 214 S340 206 400 216 V300 H0Z" fill="#D3E1E7"/>
+  <rect y="240" width="400" height="60" fill="#D7E5DF"/>
+  <rect x="120" y="52" width="24" height="16" rx="2" fill="#8FA8BA"/>
+  <rect x="76" y="66" width="128" height="8" rx="2" fill="#A9BECC"/>
+  <rect x="80" y="72" width="120" height="168" fill="#C3D3DD"/>
+  <rect x="80" y="72" width="120" height="168" fill="url(#win)"/>
+  <rect x="216" y="114" width="108" height="8" rx="2" fill="#98AFC0"/>
+  <rect x="220" y="120" width="100" height="120" fill="#B2C6D3"/>
+  <rect x="220" y="120" width="100" height="120" fill="url(#win)"/>
+  <rect x="128" y="212" width="24" height="28" rx="2" fill="#8FA8BA"/>
+  <rect x="38" y="212" width="4" height="30" fill="#8C9AA6"/>
+  <circle cx="40" cy="200" r="20" fill="#8FC2BC"/>
+  <rect x="358" y="214" width="4" height="28" fill="#8C9AA6"/>
+  <circle cx="360" cy="202" r="18" fill="#7AB3AD"/>
+  <circle cx="226" cy="252" r="10" fill="#A6CFCA"/>
+  <circle cx="246" cy="254" r="8" fill="#8FC2BC"/>
+</svg>

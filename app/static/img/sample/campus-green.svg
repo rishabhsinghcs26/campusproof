@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- SAMPLE illustration (not a real photo): a generic campus lawn. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DAE7EE"/>
+      <stop offset="1" stop-color="#F4F8F9"/>
+    </linearGradient>
+    <pattern id="win" width="16" height="20" patternUnits="userSpaceOnUse">
+      <rect x="5" y="5" width="6" height="9" rx="1" fill="#E8F0F4"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="300" cy="58" r="22" fill="#F7EFDF"/>
+  <rect x="32" y="140" width="96" height="70" fill="#C9D7E0"/>
+  <rect x="32" y="140" width="96" height="70" fill="url(#win)"/>
+  <rect x="256" y="120" width="112" height="90" fill="#C9D7E0"/>
+  <rect x="256" y="120" width="112" height="90" fill="url(#win)"/>
+  <path d="M0 198 C120 184 280 184 400 196 V300 H0Z" fill="#CFE2D9"/>
+  <path d="M166 300 C186 262 226 238 258 204 L274 207 C248 242 214 268 204 300Z" fill="#EEF2EE"/>
+  <rect x="88" y="196" width="5" height="40" fill="#8C9AA6"/>
+  <circle cx="90" cy="178" r="30" fill="#7AB3AD"/>
+  <circle cx="72" cy="192" r="18" fill="#8FC2BC"/>
+  <rect x="318" y="206" width="5" height="34" fill="#8C9AA6"/>
+  <circle cx="320" cy="190" r="26" fill="#8FC2BC"/>
+  <rect x="190" y="196" width="4" height="22" fill="#8C9AA6"/>
+  <circle cx="192" cy="186" r="14" fill="#A6CFCA"/>
+  <rect x="290" y="252" width="40" height="5" rx="2" fill="#A9BECC"/>
+  <rect x="294" y="257" width="3" height="10" fill="#A9BECC"/>
+  <rect x="323" y="257" width="3" height="10" fill="#A9BECC"/>
+  <circle cx="40" cy="262" r="12" fill="#A6CFCA"/>
+  <circle cx="370" cy="270" r="14" fill="#A6CFCA"/>
+</svg>

@@ -1,0 +1,85 @@
+/* CampusProof design tokens (spec §9.2–9.6).
+   Every colour, size and duration used anywhere in the app is defined here.
+   Pages and components only use these variables: never raw hex values. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;          /* one variable file covers every weight */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand (spec §9.2, unchanged) */
+  --ink:        #12263F;  /* navy: headings, header, official data */
+  --accent:     #0E7C7B;  /* teal: buttons, links, focus, student voice */
+  --accent-soft:#E6F3F3;
+
+  /* Surfaces */
+  --canvas:     #F6F8FA;
+  --surface:    #FFFFFF;
+  --border:     #E3E8EE;
+  --text:       #1A2433;
+  --muted:      #5E6B7A;
+
+  /* Verdicts: used only for verdict chips, highlights, dots and borders */
+  --supported:      #1E8E5A;  --supported-bg:   #E8F5EE;
+  --partly:         #C98A0B;  --partly-bg:      #FFF6E0;
+  --conflicting:    #C2453D;  --conflicting-bg: #FBEAE8;
+  --unverified:     #8792A2;  --unverified-bg:  #EEF1F4;
+
+  /* v1.1: darker label text so chips pass WCAG AA (4.5:1) on their -bg */
+  --supported-text:   #17704A;
+  --partly-text:      #8A5A00;
+  --conflicting-text: #A8352E;
+  --unverified-text:  #556170;
+  --accent-strong:    #0B6665;
+
+  /* v1.1: Student Voice stance (calm; red stays reserved for CONFLICTING) */
+  --stance-positive: #0E7C7B;
+  --stance-mixed:    #C5CED8;
+  --stance-negative: #3D4F66;
+
+  /* Quiet fills for bar tracks and image placeholders */
+  --track:      #E9EDF2;
+  --skeleton:   #EDF1F5;
+
+  /* Shape and depth */
+  --radius-card: 16px;  --radius-chip: 999px;  --radius-input: 14px;  --radius-small: 10px;
+  --shadow-card:  0 1px 2px rgba(18,38,63,.06), 0 8px 24px rgba(18,38,63,.06);
+  --shadow-hover: 0 2px 4px rgba(18,38,63,.06), 0 16px 36px rgba(18,38,63,.10);
+  --shadow-input: 0 1px 2px rgba(18,38,63,.05), 0 12px 32px rgba(18,38,63,.08);
+  --focus-ring:   0 0 0 4px rgba(14,124,123,.18);
+
+  /* Spacing scale (8px base) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+
+  /* Layout */
+  --content-max: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-gap: clamp(64px, 8vw, 96px);
+
+  /* Typography (spec §9.3). Sizes shrink smoothly on phones via clamp(). */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-h1: clamp(2.125rem, 1.45rem + 2.9vw, 3rem);       /* 34px → 48px */
+  --lh-h1: 1.17;                                          /* 56/48 */
+  --fs-h2: clamp(1.625rem, 1.35rem + 1.2vw, 2rem);       /* 26px → 32px */
+  --lh-h2: 1.25;                                          /* 40/32 */
+  --fs-h3: 1.375rem;                                      /* 22px */
+  --lh-h3: 1.36;                                          /* 30/22 */
+  --fs-body: 1.125rem;                                    /* 18px */
+  --lh-body: 1.55;
+  --fs-small: 0.9375rem;                                  /* 15px */
+  --lh-small: 1.47;                                       /* 22/15 */
+  --fs-label: 0.8125rem;                                  /* 13px */
+  --lh-label: 1.38;                                       /* 18/13 */
+  --fs-figure: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);      /* 32px → 40px big numbers */
+
+  /* Motion (spec §9.6) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 150ms;
+  --dur:      220ms;
+  --dur-pop:  420ms;
+  --stagger:  80ms;
+}
