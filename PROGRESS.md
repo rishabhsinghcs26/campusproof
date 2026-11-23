@@ -2,6 +2,70 @@
 
 Legend: ✅ done and **verified by running it** · 🟡 done but **untested** · ⏳ not started
 
+## Rishabh: read this first (summary written while you were away, 24 Nov 2026)
+
+**M0 is done and pushed** to the private repo github.com/rishabhsinghcs26/campusproof. Nothing beyond M0 was built. M1 waits for your approval and the event's pre-building rule.
+
+### What was built
+- **Project setup:** Python 3.12 venv, pinned `requirements.txt`, `.env` (ignored by git), `CLAUDE.md`, `DECISIONS.md`, this file, and `README.md` with "Set up on a new laptop".
+- **Database:** the full schema (13 tables) and the Source Registry (13 rows). `tools\setup_db.py` creates and fills the database in one command; `--reset` rebuilds it.
+- **Design system:** `app/static/css/tokens.css` (exact spec palette), `app.css`, and reusable Jinja components in `app/templates/components/`.
+- **Design preview** with fictional colleges, all tagged Sample:
+  - Home: headline, search with live suggestions, featured cards.
+  - College page: claim card, Placement Reality, Student Voice, photo mosaic with pop-in, Sources.
+- **For teammates:** the NIRF data-entry template, `data/official/_template.json`.
+
+### How to open the preview
+From `D:\CampusProof` in PowerShell:
+```powershell
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+Then open http://127.0.0.1:8000. The full sample college is at http://127.0.0.1:8000/college/northfield; a college with empty states is at `/college/kestrel`.
+
+### Screenshots
+`docs/screenshots/`: `home-laptop.png`, `college-laptop.png`, `home-phone.png`, `college-phone.png`. To re-take them while the server runs:
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
+```
+
+### What failed along the way (all worked around; nothing is broken now)
+1. **The first `git push` from my shell failed:** it couldn't show the GitHub sign-in. It worked when run in your Terminal panel, where you signed in. Later pushes work.
+2. **Headless Edge screenshots:**
+   - It won't go narrower than ~500px, so phone shots render in a 375px frame and are cropped.
+   - It doesn't play CSS animations, so shots use the "reduced motion" setting (see V4).
+3. **PowerShell broke a commit message containing quotes.** Commit messages are now written to a file first.
+4. **Cosmetic:** the title of commit `e97a66d` starts with an invisible stray character (see A3).
+5. **Not yet tested on your second laptop.** Follow the README section there.
+
+### Every decision made on your behalf (details and reasons in `DECISIONS.md`)
+**Visible: please confirm or change**
+- **V1:** Student Voice preview shows 3 topic rows (Placements, Attendance, Hostel), so it matches the claim card's "11 mentions of placements".
+- **V2:** Figures keep up to 2 decimals (₹1.65 L, ₹0.98 L), never rounded into a different number.
+- **V3:** On phones under 420px, the top-bar links sit on a second row under the logo.
+- **V4:** With "reduce motion" on (or Windows animations off), photos appear instantly with no pop-in.
+- **V5:** "Featured colleges" on Home is a smaller (22px) heading.
+- **V6:** Each photo caption carries its own credit ("Library · Sample photo").
+- **V7:** The College page includes a Sources section.
+- **V8:** No "Compare with…" button until M5.
+- **V9:** "Check a claim", "Help me decide" and "Sources & Method" open one-line "coming in M3/M5" pages.
+- **V10:** The footer shows "Team ERROR 404 · GLA University · Solve-a-Thon 2026".
+
+**Decided while you were away**
+- **A1:** M0 approval is *not* assumed; V1–V10 wait for you.
+- **A2:** No component sheet for the unseen verdict chips.
+- **A3:** The stray character in a commit title was left alone (no force-push).
+- More appear below as I finish the extra docs.
+
+**Approved with the Phase 1 plan:** P1 darker chip-text shades (AA contrast) · P2 "Last checked" wording · P3 "B.Tech (all branches) · UG 4-year" label · P4 "Students say" shows counts · P5 schema written in M0.
+
+**Internal (technical, no visible effect)**
+- I1–I5: root folder, pinned packages, bundled font, no venv activation, templates fed by plain dicts.
+- I6–I12: database details (source registry flag, extra origin labels, sample-safe colleges, stored units, SQL splitter, safe re-run).
+- I13–I17: Home figure derived from page data, non-breaking ₹ spaces, animation properties, safe search text, screenshot script.
+
+### Extra docs written while you were away
+_(filled in as each is finished, see the bottom of this file)_
+
 ## M0: Setup + design preview (24 Nov 2026)
 
 | Item | Status | How it was checked |

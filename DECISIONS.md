@@ -2,6 +2,15 @@
 
 Newest first. "Rishabh" = decided by Rishabh. "Internal" = small technical choice made while building, explained so it can be defended to judges.
 
+## Decided while Rishabh was away (from 24 Nov 2026, evening)
+Rishabh asked me to pick my recommended option for any question while he is offline and log it here. **Each of these is waiting for him to confirm or change.**
+
+| # | Question | What I chose | Why |
+|---|---|---|---|
+| A1 | Approve M0 and choices V1–V10? | **Not assumed.** V1–V10 stay as built, and M1 is not started. | Approving my own work for you would defeat the review. Nothing in M1 depends on V1–V10, so leaving them open blocks nothing. |
+| A2 | Build a small sheet showing the Supported / Partly / Conflicting chips and the confidence tag? | **No.** | You said no new features while away. You'll first see them on real claim cards in M3. |
+| A3 | Fix the invisible stray character at the start of commit `e97a66d`'s title? | **Leave it.** | Fixing it means rewriting pushed history (force-push) for a cosmetic issue. Future commit messages are written to a file first, which avoids it. |
+
 ## 24 Nov 2026: Milestone M0
 
 ### Decided by Rishabh (Phase 1 questions)
