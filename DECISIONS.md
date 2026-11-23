@@ -10,6 +10,9 @@ Rishabh asked me to pick my recommended option for any question while he is offl
 | A1 | Approve M0 and choices V1–V10? | **Not assumed.** V1–V10 stay as built, and M1 is not started. | Approving my own work for you would defeat the review. Nothing in M1 depends on V1–V10, so leaving them open blocks nothing. |
 | A2 | Build a small sheet showing the Supported / Partly / Conflicting chips and the confidence tag? | **No.** | You said no new features while away. You'll first see them on real claim cards in M3. |
 | A3 | Fix the invisible stray character at the start of commit `e97a66d`'s title? | **Leave it.** | Fixing it means rewriting pushed history (force-push) for a cosmetic issue. Future commit messages are written to a file first, which avoids it. |
+| A4 | Two NIRF guides now existed. Which is the main one? | **`data/official/README.md`.** `docs/nirf-data-entry.md` became a 4-line pointer to it (edited, not deleted). | Two full guides would drift apart; teammates find the guide next to the files they edit. |
+| A5 | Where does the filled example for the sample college go? | **Inside the README as a code block**, marked FICTIONAL. Not as a `.json` file in `data/official/`. | A `.json` file there could one day be loaded as real official data by the M1 loader. |
+| A6 | What if a college's fee page shows only a per-semester fee? | Enter **2 × the semester fee** and write "Calculated from per-semester fee of ₹X" in `other_fees_note`. | Keeps tuition comparable per year, and the calculation is stated openly. |
 
 ## 24 Nov 2026: Milestone M0
 

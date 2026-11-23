@@ -54,7 +54,9 @@ powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
 - **A1:** M0 approval is *not* assumed; V1–V10 wait for you.
 - **A2:** No component sheet for the unseen verdict chips.
 - **A3:** The stray character in a commit title was left alone (no force-push).
-- More appear below as I finish the extra docs.
+- **A4:** `data/official/README.md` is the main NIRF guide; `docs/nirf-data-entry.md` now just points to it.
+- **A5:** The sample-college example lives inside the README, never as a loadable `.json`.
+- **A6:** Per-semester fees are entered as 2 × semester, with a note.
 
 **Approved with the Phase 1 plan:** P1 darker chip-text shades (AA contrast) · P2 "Last checked" wording · P3 "B.Tech (all branches) · UG 4-year" label · P4 "Students say" shows counts · P5 schema written in M0.
 
@@ -64,7 +66,12 @@ powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
 - I13–I17: Home figure derived from page data, non-breaking ₹ spaces, animation properties, safe search text, screenshot script.
 
 ### Extra docs written while you were away
-_(filled in as each is finished, see the bottom of this file)_
+| Doc | Status | Notes |
+|---|---|---|
+| `data/official/README.md`: NIRF entry guide for teammates + worked example (fictional Northfield) | ✅ | Example checked by script: valid JSON, same fields as `_template.json`, same figures as the preview. Reading a real NIRF PDF automatically was blocked by nirfindia.org (403), so column names follow published descriptions and the guide says "names may vary slightly" |
+| `docs/google_form.md`: student review form questions + consent | ⏳ | |
+| `docs/demo_script.md`: 4-minute demo (spec §12) | ⏳ | |
+| `docs/judge_qa.md`: answers to spec §13 in simple words | ⏳ | |
 
 ## M0: Setup + design preview (24 Nov 2026)
 
