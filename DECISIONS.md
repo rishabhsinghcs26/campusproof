@@ -13,6 +13,10 @@ Rishabh asked me to pick my recommended option for any question while he is offl
 | A4 | Two NIRF guides now existed. Which is the main one? | **`data/official/README.md`.** `docs/nirf-data-entry.md` became a 4-line pointer to it (edited, not deleted). | Two full guides would drift apart; teammates find the guide next to the files they edit. |
 | A5 | Where does the filled example for the sample college go? | **Inside the README as a code block**, marked FICTIONAL. Not as a `.json` file in `data/official/`. | A `.json` file there could one day be loaded as real official data by the M1 loader. |
 | A6 | What if a college's fee page shows only a per-semester fee? | Enter **2 × the semester fee** and write "Calculated from per-semester fee of ₹X" in `other_fees_note`. | Keeps tuition comparable per year, and the calculation is stated openly. |
+| A7 | Should the Google Form collect photos (spec §5.1 allows it)? | **No photo upload in the review form.** | Google Forms' upload question forces sign-in, which links answers to a Google account and breaks anonymity (P10). A separate photo-only form can come later if wanted. |
+| A8 | What deletion promise goes in the consent line? | **"Deleted by 31 December 2026"**, plus a [team contact] placeholder for early removal. | Matches the spec's post-event deletion for collected text. A clear date is easy to keep and to explain to judges. |
+| A9 | How does the form capture stance? | Students pick it themselves: attendance Lenient / Mixed / Strict, and a grid of Good / Mixed / Poor for the other 9 topics. These map to positive / mixed / negative. | Counts come straight from students' own choices, with no AI guessing. AI only tags the optional free text. |
+| A10 | How long can free-text answers be? | **300 characters**, both optional (one specific detail; placements in your own words). | Keeps the form at about 5 minutes; quotes are cut to about 25 words anyway. Salary mentions stay student-reported (P6). |
 
 ## 24 Nov 2026: Milestone M0
 

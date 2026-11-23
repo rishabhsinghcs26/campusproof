@@ -57,6 +57,10 @@ powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
 - **A4:** `data/official/README.md` is the main NIRF guide; `docs/nirf-data-entry.md` now just points to it.
 - **A5:** The sample-college example lives inside the README, never as a loadable `.json`.
 - **A6:** Per-semester fees are entered as 2 × semester, with a note.
+- **A7:** No photo upload in the Google Form; it would force sign-in.
+- **A8:** The consent line promises deletion by 31 Dec 2026.
+- **A9:** Students choose their stance themselves in the form (no AI for counts).
+- **A10:** Free-text answers are limited to 300 characters and are optional.
 
 **Approved with the Phase 1 plan:** P1 darker chip-text shades (AA contrast) · P2 "Last checked" wording · P3 "B.Tech (all branches) · UG 4-year" label · P4 "Students say" shows counts · P5 schema written in M0.
 
@@ -69,7 +73,7 @@ powershell -ExecutionPolicy Bypass -File tools\take_screenshots.ps1
 | Doc | Status | Notes |
 |---|---|---|
 | `data/official/README.md`: NIRF entry guide for teammates + worked example (fictional Northfield) | ✅ | Example checked by script: valid JSON, same fields as `_template.json`, same figures as the preview. Reading a real NIRF PDF automatically was blocked by nirfindia.org (403), so column names follow published descriptions and the guide says "names may vary slightly" |
-| `docs/google_form.md`: student review form questions + consent | ⏳ | |
+| `docs/google_form.md`: student review form questions + consent | ✅ | 9 questions in 3 sections, settings that keep it anonymous, exact consent line, and how answers map into `voice_items`. **Before publishing:** fill in the college list (Q1) and the [team contact] in the consent line |
 | `docs/demo_script.md`: 4-minute demo (spec §12) | ⏳ | |
 | `docs/judge_qa.md`: answers to spec §13 in simple words | ⏳ | |
 
