@@ -33,6 +33,10 @@ Newest first. "Rishabh" = decided by Rishabh. "Internal" = small technical choic
 | V4 | People who set "reduce motion" on their device see photo tiles **instantly** (no scale, no fade). | Calmer than the spec's "fade only"; also lets headless screenshots capture finished tiles. |
 | V5 | On Home, "Featured colleges" is a 22px heading, not 32px. | The headline and search bar should lead. |
 | V6 | Each photo tile's caption carries its own credit ("Library · Sample photo"); the Photos section has no separate tag. | Real photos each need their own credit and licence (e.g. Wikimedia), so credit is always per photo. |
+| V7 | The College page includes a short **Sources** section, though the M0 list did not name it. | Spec F2 makes Sources a MUST, and S2 shows it. |
+| V8 | No "Compare with…" button in the college header yet. | Compare is M5; a button that leads nowhere would look broken. |
+| V9 | "Check a claim", "Help me decide" and "Sources & Method" open a calm one-line placeholder ("Built in milestone M3"). | Links that work but say what's coming, instead of dead links. |
+| V10 | The footer has a third line: "Team ERROR 404 · GLA University · Solve-a-Thon 2026". | Credits the team. Easy to remove if the event wants anonymous entries. |
 
 ### Pending (decide at the milestone)
 - M3: precedence for highest-package claims, and the rule for a different-year claim whose value differs by more than 5% (see plan §2A items 1–2).
