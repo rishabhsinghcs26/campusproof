@@ -14,6 +14,15 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 | 5. Gemini labels + insights | 🟡 | `app/ai.py` (Gemini REST, key sent in a header, all answers cached), `tools/ai_label.py` (batches of 20, stops after 2 failures), `app/insights.py` (Python groups labels with a synonym merge and counts). College page: 4 insight cards with "N of M students" + short quote. `/insights`: top issues bars, used vs filtered, top-5 heat grid, "Most students were confused about…". Checked in the browser with made-up labels. **Real Gemini call untested (no key yet).** Without labels, cards fall back to grid counts. |
 | 6. Find my fit | ✅ | `/fit`: 5 sliders (0–5) + max fee + expected package → ranked matches, fit score, one-line reason, "Not enough data" list. Works without JavaScript (GET form). Checked in the browser. |
 | 7. AI summary + Ask | 🟡 | `app/explain.py`: summary input = computed scores, counts, official figures, up to 40 reviews; answer rejected if any number is not in the input; cached and keyed to the data (re-made when data changes). `tools/ai_summaries.py` writes them; the page never waits for Gemini. `/ask?q=`: grounded system rules, cached per question, calm "Ask is offline right now" without a key (checked). **Real Gemini answers untested (no key yet).** |
+| 8. Method page + final check | ✅ | `/method` reads every weight, threshold, tier range and flag rule from `app/scoring_config.py`. Every route checked: `/`, `/api/search`, `/search` (college → page, claim → `/check`), `/college/gla-university`, `/college/nope` (404), `/insights`, `/fit`, `/ask`, `/check`, `/method`. 10 tests pass. No banned words in V2 pages. |
+| MySQL import | 🟡 | `tools/import_v2.py` creates `college_v2`, `reviews`, `alumni_records` (parameterised SQL) and reloads them. **Not run: no `.env` with the MySQL password yet.** |
+
+### To go live with real data (Rishabh, in this order)
+1. Copy `.env.example` to `.env`; type the MySQL password and `GEMINI_API_KEY` yourself.
+2. Put the form export in `data\survey\` (CSV or .xlsx). Add your own trial row to `data\surveyeview_overrides.json` as `{"ids": ["R<row number>"]}` or `{"timestamps": ["<exact timestamp>"]}`.
+3. Run `tools\import_survey.py`: check the column map and the "NEEDS REVIEW" names; add missing colleges/aliases to `data\colleges.json`, then run it again.
+4. Run `toolsi_label.py`, then `toolsi_summaries.py`, then `tools\import_v2.py`.
+5. Akshat fills `null` fields in `data/colleges.json` (NAAC, NBA, median + year, placed / graduated, tuition, disclosure, claims, alumni) with a `sources` entry for each.
 
 ## Rishabh: read this first (summary written while you were away, 24 Nov 2026)
 

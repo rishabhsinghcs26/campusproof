@@ -1,0 +1,100 @@
+{# Method: the algorithm in plain words. Every number below is read from app/scoring_config.py. #}
+{% extends "base.html" %}
+{% block title %}Method · CampusProof{% endblock %}
+
+{% macro pct(x) %}{{ (x * 100) | round | int }}%{% endmacro %}
+
+{% block content %}
+<section class="container college-head method">
+  <h1 class="college-head__name">How the score works</h1>
+  <p class="method__lead">We clean the data, score four independent pillars with fixed rules, use a Bayesian average so
+    small samples don’t mislead, combine them with a weighted model the student can re-weight, assign tiers by points,
+    and show confidence separately. AI only summarises the computed data and answers questions grounded in it.</p>
+</section>
+
+<section class="container section section--tight method">
+  <ol class="method-steps">
+    <li class="card">
+      <p class="label">Step 1 · Clean</p>
+      <p>Consent filter → names dropped → college names normalised → flags. Flagged responses are kept aside and shown under “Filtered out – why?”. A review is never filtered for being negative.</p>
+      <ul class="method-list">
+        <li><span>{{ sc.FLAG_REASONS.junk }}</span><span>“test”, “asdf”, keyboard mashes, or under {{ sc.JUNK_MIN_CHARS }} characters with no grid answers → excluded</span></li>
+        <li><span>{{ sc.FLAG_REASONS.duplicate }}</span><span>Text similarity ≥ {{ sc.DUPLICATE_SIMILARITY }} with an earlier response → excluded, first copy kept</span></li>
+        <li><span>{{ sc.FLAG_REASONS.straight_line }}</span><span>All grid rows Good (or all Bad) and under {{ sc.VAGUE_TEXT_CHARS }} characters of text → excluded</span></li>
+        <li><span>Low detail</span><span>Vague text (AI rates detail 0, or under {{ sc.VAGUE_TEXT_CHARS }} characters without AI) → counts at {{ pct(sc.LOW_DETAIL_WEIGHT) }} weight</span></li>
+        <li><span>{{ sc.FLAG_REASONS.team_test }}</span><span>Our own trial entries, listed by ID → excluded</span></li>
+      </ul>
+    </li>
+
+    <li class="card">
+      <p class="label">Step 2 · Four pillars, each 0–100</p>
+      <div class="method-pillars">
+        <div>
+          <p class="method-pillars__name">{{ sc.PILLARS.official.name }} <span class="muted">{{ pct(sc.PILLARS.official.weight) }}</span></p>
+          <p>Claim accuracy ({{ pct(sc.P1_CLAIM_SHARE) }}): Matches {{ sc.CLAIM_VERDICT_POINTS.matches }} · Partly {{ sc.CLAIM_VERDICT_POINTS.partly_matches }} · No official record {{ sc.CLAIM_VERDICT_POINTS.no_official_record }} · Does not match {{ sc.CLAIM_VERDICT_POINTS.contradicts }}. Same metric and year; within ±{{ pct(sc.CLAIM_MATCH_TOLERANCE) }} matches, up to {{ pct(sc.CLAIM_PARTLY_TOLERANCE) }} partly.</p>
+          <p>Disclosure ({{ pct(sc.P1_DISCLOSURE_SHARE) }}): share of {{ sc.DISCLOSURE_ITEMS | length }} items made public. Hiding data never helps.</p>
+        </div>
+        <div>
+          <p class="method-pillars__name">{{ sc.PILLARS.students.name }} <span class="muted">{{ pct(sc.PILLARS.students.weight) }}</span></p>
+          <p>Each topic: Good {{ sc.ANSWER_POINTS.good }} · Mixed {{ sc.ANSWER_POINTS.mixed }} · Bad {{ sc.ANSWER_POINTS.bad }}. “Did the promise come true?”: Yes {{ sc.PROMISE_POINTS.yes }} · Partly {{ sc.PROMISE_POINTS.partly }} · No {{ sc.PROMISE_POINTS.no }}.</p>
+          <p class="method-formula num">score = (n × mean + {{ sc.BAYES_M }} × C) ÷ (n + {{ sc.BAYES_M }})</p>
+          <p class="muted small">C is the average across all colleges, so 8 lucky reviews can’t beat 80 honest ones.</p>
+        </div>
+        <div>
+          <p class="method-pillars__name">{{ sc.PILLARS.alumni.name }} <span class="muted">{{ pct(sc.PILLARS.alumni.weight) }}</span></p>
+          <p>Share of headline package claims backed by at least one alumni record our team checked by hand, averaged with the share whose role matches their degree. Fewer than {{ sc.ALUMNI_MIN_RECORDS }} records: Not enough data.</p>
+        </div>
+        <div>
+          <p class="method-pillars__name">{{ sc.PILLARS.infra.name }} <span class="muted">{{ pct(sc.PILLARS.infra.weight) }}</span></p>
+          <p>NAAC ({{ pct(sc.P4_PARTS.naac) }}): {% for g, p in sc.NAAC_POINTS.items() %}{{ g }} {{ p }}{% if not loop.last %} · {% endif %}{% endfor %}.</p>
+          <p>NIRF Engineering ({{ pct(sc.P4_PARTS.nirf) }}): top 100 {{ sc.NIRF_POINTS.top_100 }} · 101–150 {{ sc.NIRF_POINTS["101-150"] }} · 151–200 {{ sc.NIRF_POINTS["151-200"] }} · unranked {{ sc.NIRF_POINTS.unranked }} · not participating {{ sc.NIRF_POINTS.not_participating }}.</p>
+          <p>NBA ({{ pct(sc.P4_PARTS.nba) }}) and students’ ratings of labs, hostel and campus life ({{ pct(sc.P4_PARTS.student_infra) }}).</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="card">
+      <p class="label">Step 3 · Score, tier, confidence</p>
+      <p>Score = weighted sum of the pillars we have. A missing pillar is left out and the others re-weighted to 100%.</p>
+      <div class="method-tiers">
+        {% for minimum, name in sc.TIERS %}
+        <span class="method-tier"><span class="tier-chip">{{ name }}</span>{% if loop.first %}{{ minimum }}+{% elif loop.last %}under {{ sc.TIERS[loop.index0 - 1][0] }}{% else %}{{ minimum }}–{{ sc.TIERS[loop.index0 - 1][0] - 1 }}{% endif %}</span>
+        {% endfor %}
+      </div>
+      <p>Confidence is shown apart and never changes the tier: High = all 4 pillars and {{ sc.CONFIDENCE_HIGH_REVIEWS }}+ reviews · Medium = {{ sc.CONFIDENCE_MEDIUM_PILLARS }} pillars or {{ sc.CONFIDENCE_MEDIUM_REVIEWS }}+ reviews · Low = otherwise.</p>
+    </li>
+
+    <li class="card">
+      <p class="label">Step 4 · Find my fit</p>
+      <p>You set how much each factor matters (0–5). Equal weights are only the default. Affordability is 100 within budget and falls to 0 at {{ sc.AFFORD_ZERO_AT }} × budget. Package fit is 100 when the official median meets your expectation.</p>
+    </li>
+
+    <li class="card">
+      <p class="label">Step 5 · Explain</p>
+      <p>AI labels review text (detail, topic, stance, a 2–4 word issue). Python does every count. Summaries and answers use only our computed data; any answer with a number that isn’t in our data is rejected.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="container section section--tight method">
+  <h2 class="section-title section-title--small">Data and privacy</h2>
+  <div class="method-two">
+    <div class="card">
+      <p class="card-title">Where the data comes from</p>
+      <ul class="method-bullets">
+        <li>Official: NIRF and NAAC filings, college fee pages. Each figure links to its source and year.</li>
+        <li>Students: our own form, with consent, no sign-in.</li>
+        <li>Alumni: public profiles checked by hand, or alumni who agreed. No scraping.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="card-title">Privacy</p>
+      <ul class="method-bullets">
+        <li>No names, emails or usernames are stored or shown.</li>
+        <li>Survey files never leave the team’s laptop or reach GitHub.</li>
+        <li>Anything made up for a demo carries a “Sample” tag.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

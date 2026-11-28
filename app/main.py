@@ -238,4 +238,4 @@ def check_page(request: Request, q: str = ""):
 
 @app.get("/method")
 def method_page(request: Request):
-    return page(request, "message.html", {"title": "Method", "text": "Coming next."})
+    return page(request, "method.html", {})
