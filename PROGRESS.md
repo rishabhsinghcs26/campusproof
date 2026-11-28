@@ -20,7 +20,9 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 | Live data run (28 Nov) | ✅ | `gemini-2.5-flash` was retired (404), so the model is now `gemini-3.5-flash` (set `GEMINI_MODEL` in `.env` to change it). 45 reviews labelled, 6 AI summaries passed the number check, Ask answers from our data. MySQL database created (`setup_db.py`) and loaded: 6 colleges, 52 reviews, 3 flagged. Insight cards and the dashboard now count by Gemini's topic, because its issue wording varied too much to count exact labels. |
 | Check a claim | ✅ | `/check`: paste a claim, choose the college → rules read the metric, value and year (no AI) and compare with official data. Shows "No official record" until official data is added. 12 tests pass. |
 
-**Still open:** official data, claims and alumni records in `data/colleges.json` (Akshat). Rishabh's own trial row is not excluded yet (needs its row number). Setup on a second laptop is untested.
+| Last additions | ✅ | NAAC A+ for GLA and Bennett with sources; cost-vs-told donut; student placement evidence in Check a claim; summaries regenerated; MySQL reloaded. All pages 200, 12 tests pass. |
+
+**Still open:** official data (except NAAC for GLA and Bennett), claims and alumni records in `data/colleges.json` (Akshat). Rishabh's own trial row is not excluded yet (needs its row number). Setup on a second laptop is untested.
 
 ### To go live with real data (Rishabh, in this order)
 1. Copy `.env.example` to `.env`; type the MySQL password and `GEMINI_API_KEY` yourself.

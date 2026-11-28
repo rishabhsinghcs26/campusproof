@@ -97,6 +97,20 @@ def promise_counts(responses):
     return counts
 
 
+def cost_counts(responses):
+    """'Is your real yearly cost close to the fee you were told?' -> Same / A bit more / Much more."""
+    counts = {"same": 0, "a_bit_more": 0, "much_more": 0}
+    for r in responses:
+        answer = (r.get("cost_vs_told") or "").lower()
+        if answer.startswith("same") or answer.startswith("less"):
+            counts["same"] += 1
+        elif answer.startswith("a bit"):
+            counts["a_bit_more"] += 1
+        elif answer.startswith("much"):
+            counts["much_more"] += 1
+    return counts
+
+
 def internship_counts(responses):
     counts = {"through_college": 0, "on_own": 0, "not_yet": 0}
     for r in responses:

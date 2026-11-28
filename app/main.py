@@ -154,6 +154,7 @@ def college_page(request: Request, slug: str):
         "topics": topics,
         "promise": v2data.promise_counts(kept),
         "internships": v2data.internship_counts(kept),
+        "cost": v2data.cost_counts(kept),
         "reviews": v2data.review_cards(kept, data["detail"]),
         "filtered": [{"id": r["id"], "reason": scoring_config.FLAG_REASONS[r["excluded_reason"]],
                       "text": r["all_text"][:140]} for r in filtered],
@@ -261,9 +262,13 @@ def check_page(request: Request, q: str = "", college: str = ""):
         o = chosen.get("official", {})
         official_value = {"median_package": o.get("btech_median_salary_lpa"),
                           "placement_rate": scoring.official_placement_rate(o)}.get(claim["metric"])
+        # What students of this college said about placements (counted from the survey grid).
+        placements = data["results"][chosen["slug"]]["topics"].get("placements", {"good": 0, "mixed": 0, "bad": 0})
         result = {"claim": claim, "verdict_text": VERDICT_TEXT[verdict], "chip": VERDICT_CHIP[verdict],
                   "official_value": official_value, "official_year": o.get("median_year"),
-                  "metric_name": claim["metric"].replace("_", " ")}
+                  "metric_name": claim["metric"].replace("_", " "),
+                  "students": placements, "students_total": sum(placements.values()),
+                  "promise": v2data.promise_counts(data["kept"].get(chosen["slug"], []))}
     return page(request, "check.html", {"q": claim_text, "colleges": data["colleges"], "chosen": chosen,
                                         "result": result})
 

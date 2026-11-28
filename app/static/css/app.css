@@ -791,3 +791,9 @@ a:hover { color: var(--accent-strong); text-decoration: underline; text-underlin
 .check-form { margin-top: var(--s6); max-width: 720px; display: flex; flex-direction: column; gap: var(--s4); }
 .check-official { margin-top: var(--s4); }
 .check-official strong { color: var(--ink); }
+.chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chart-grid--two { grid-template-columns: 1.4fr 1fr; }
+.check-students { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--border); }
+.check-students .label { margin-bottom: var(--s3); }
+.check-students__counts { margin-top: var(--s2); color: var(--text); }
+@media (max-width: 640px) { .chart-grid { grid-template-columns: 1fr; } }

@@ -29,6 +29,18 @@
       {% if result.official_value is not none %}Official figure for {{ chosen.name }}: <strong class="num">{{ result.official_value | round(2) }}</strong>{% if result.official_year %} ({{ result.official_year }}){% endif %}
       {% else %}Official figure for {{ chosen.name }}: <span class="muted">Not added yet</span>{% endif %}
     </p>
+    {% if result.students_total %}
+    <div class="check-students">
+      <p class="label">What {{ result.students_total }} students of {{ chosen.name }} said about placements</p>
+      <div class="stance-bar" role="img" aria-label="{{ result.students.good }} good, {{ result.students.mixed }} mixed, {{ result.students.bad }} bad">
+        {% if result.students.good %}<span class="stance-bar__seg stance--positive" style="flex: {{ result.students.good }}"></span>{% endif %}
+        {% if result.students.mixed %}<span class="stance-bar__seg stance--mixed" style="flex: {{ result.students.mixed }}"></span>{% endif %}
+        {% if result.students.bad %}<span class="stance-bar__seg stance--negative" style="flex: {{ result.students.bad }}"></span>{% endif %}
+      </div>
+      <p class="small check-students__counts num">Good {{ result.students.good }} · Mixed {{ result.students.mixed }} · Bad {{ result.students.bad }}
+        · Admission promises came true: Yes {{ result.promise.yes }}, Partly {{ result.promise.partly }}, No {{ result.promise.no }}</p>
+    </div>
+    {% endif %}
     <p class="muted small">Within ±5% matches · 5–15% partly matches · a different year, or average vs median, is not directly comparable. <a href="/method">Method</a></p>
   </div>
   {% endif %}

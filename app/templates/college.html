@@ -58,6 +58,10 @@
       {{ donut([("Through college", internships.through_college, "stance--positive"), ("On their own", internships.on_own, "stance--mixed"), ("Not yet", internships.not_yet, "stance--negative")],
                "Where internships came from · seniors") }}
     </div>
+    <div class="card">
+      {{ donut([("Same as told", cost.same, "stance--positive"), ("A bit more", cost.a_bit_more, "stance--mixed"), ("Much more", cost.much_more, "stance--negative")],
+               "Real yearly cost vs what students were told") }}
+    </div>
   </div>
 
   <div class="card topics-card">

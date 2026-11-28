@@ -20,7 +20,7 @@
     "official": {
       "nirf_engineering_band": "151-200",
       "nirf_year": 2025,
-      "naac_grade": null,
+      "naac_grade": "A+",
       "nba_accredited": null,
       "btech_median_salary_lpa": null,
       "median_year": null,
@@ -41,6 +41,11 @@
       "nirf_engineering_band": {
         "label": "NIRF 2025 Engineering ranking",
         "url": "",
+        "page": null
+      },
+      "naac_grade": {
+        "label": "GLA University: About us (NAAC A+)",
+        "url": "https://www.gla.ac.in/about-us",
         "page": null
       }
     }
@@ -93,7 +98,7 @@
     "official": {
       "nirf_engineering_band": null,
       "nirf_year": null,
-      "naac_grade": null,
+      "naac_grade": "A+",
       "nba_accredited": null,
       "btech_median_salary_lpa": null,
       "median_year": null,
@@ -110,7 +115,13 @@
     },
     "claims": [],
     "alumni": [],
-    "sources": {}
+    "sources": {
+      "naac_grade": {
+        "label": "Bennett University: NAAC A+, 1st cycle (Wikipedia, citing the NAAC certificate)",
+        "url": "https://en.wikipedia.org/wiki/Bennett_University",
+        "page": null
+      }
+    }
   },
   {
     "slug": "avinash-college-of-commerce",
