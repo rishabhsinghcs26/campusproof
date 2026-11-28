@@ -797,3 +797,12 @@ a:hover { color: var(--accent-strong); text-decoration: underline; text-underlin
 .check-students .label { margin-bottom: var(--s3); }
 .check-students__counts { margin-top: var(--s2); color: var(--text); }
 @media (max-width: 640px) { .chart-grid { grid-template-columns: 1fr; } }
+
+/* Find my fit: one-click goals */
+.fit-presets { margin-top: var(--s5); }
+.fit-presets .label { margin-bottom: var(--s3); }
+.fit-presets__chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.fit-chip { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: var(--radius-chip); border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 550; font-size: var(--fs-small); transition: border-color var(--dur-fast), background var(--dur-fast); }
+.fit-chip:hover { border-color: var(--accent); color: var(--accent-strong); text-decoration: none; }
+.fit-chip--active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fit-chip--active:hover { color: #fff; }

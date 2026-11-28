@@ -8,6 +8,25 @@
   <p class="college-head__meta">Set what matters to you. The ranking follows your weights.</p>
 </section>
 
+{# One-click goals: each chip just fills in the sliders (same fit formula underneath). #}
+{% set presets = [
+  ("Balanced", {"official": 3, "students": 3, "alumni": 3, "infra": 3, "afford": 3}),
+  ("Affordable", {"official": 2, "students": 2, "alumni": 1, "infra": 2, "afford": 5}),
+  ("Good placements", {"official": 5, "students": 2, "alumni": 4, "infra": 1, "afford": 1}),
+  ("Campus life", {"official": 1, "students": 4, "alumni": 1, "infra": 5, "afford": 2}),
+  ("Strong reviews", {"official": 1, "students": 5, "alumni": 1, "infra": 2, "afford": 2}),
+] %}
+<section class="container fit-presets" aria-label="Quick goals">
+  <p class="label">What matters most to you?</p>
+  <div class="fit-presets__chips">
+    {% for name, w in presets %}
+      {% set active = go and w == sliders %}
+      <a class="fit-chip{% if active %} fit-chip--active{% endif %}"
+         href="/fit?go=1&official={{ w.official }}&students={{ w.students }}&alumni={{ w.alumni }}&infra={{ w.infra }}&afford={{ w.afford }}{% if budget %}&budget={{ budget }}{% endif %}{% if expected %}&expected={{ expected }}{% endif %}">{{ name }}</a>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="container section section--tight fit-layout">
   <form class="card fit-form" action="/fit" method="get">
     <input type="hidden" name="go" value="1">
