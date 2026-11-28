@@ -118,6 +118,7 @@
       <p class="label">{{ card.title }}</p>
       {% if card.label %}
         <p class="insight__label">{{ card.label }}</p>
+        {% if card.issue %}<p class="insight__issue">{{ card.issue }}</p>{% endif %}
         <p class="insight__count num">{{ card.count_text }}</p>
         {% if card.quote %}<p class="insight__quote">“{{ card.quote }}”</p>{% endif %}
       {% else %}<p class="empty-inline">Not enough data</p>{% endif %}

@@ -9,12 +9,15 @@ site falls back to plain rules.
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.request
 
 from app import config  # noqa: F401  (loads .env)
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+# gemini-2.5-flash was retired for new keys (404), so we pin a current model.
+# Set GEMINI_MODEL in .env to switch without touching code.
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
@@ -41,7 +44,16 @@ def generate(prompt, system="", want_json=False, timeout=40):
         with urllib.request.urlopen(request, timeout=timeout) as response:
             data = json.loads(response.read().decode("utf-8"))
         return data["candidates"][0]["content"]["parts"][0]["text"]
-    except (urllib.error.URLError, KeyError, IndexError, TimeoutError, json.JSONDecodeError, OSError):
+    except urllib.error.HTTPError as error:
+        # Show Google's reason (never the key), so a failure is easy to fix.
+        try:
+            reason = json.loads(error.read().decode("utf-8"))["error"]["message"]
+        except (ValueError, KeyError):
+            reason = error.reason
+        print(f"Gemini error {error.code} ({MODEL}): {str(reason)[:200]}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, KeyError, IndexError, TimeoutError, json.JSONDecodeError, OSError) as error:
+        print(f"Gemini unavailable ({MODEL}): {type(error).__name__}", file=sys.stderr)
         return None
 
 

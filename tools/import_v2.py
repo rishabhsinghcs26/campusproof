@@ -1,6 +1,6 @@
-"""Load data/colleges.json and the cleaned survey into MySQL (V2 section 3.3).
+r"""Load data/colleges.json and the cleaned survey into MySQL (V2 section 3.3).
 
-Usage:  .venv\\Scripts\\python.exe tools\\import_v2.py
+Usage:  .venv\Scripts\python.exe tools\import_v2.py
 Creates (if missing) the tables college_v2, reviews and alumni_records, empties
 them and reloads them. Existing M0 tables are not touched. SQL is hand-written
 and every value is passed as a parameter (%s), never pasted into the SQL.

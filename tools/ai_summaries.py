@@ -1,7 +1,7 @@
-"""Write the AI summary for every college (Gemini, grounded, cached).
+r"""Write the AI summary for every college (Gemini, grounded, cached).
 
-Usage:  .venv\\Scripts\\python.exe tools\\ai_summaries.py
-Run it after tools\\import_survey.py and tools\\ai_label.py. A summary is kept
+Usage:  .venv\Scripts\python.exe tools\ai_summaries.py
+Run it after tools\import_survey.py and tools\ai_label.py. A summary is kept
 only if every number in it already appears in our data; pages read the cache.
 """
 import sys

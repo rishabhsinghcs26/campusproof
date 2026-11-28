@@ -1,4 +1,4 @@
-"""Ask Gemini to label every kept survey review (detail 0-2, topic, stance, issue).
+r"""Ask Gemini to label every kept survey review (detail 0-2, topic, stance, issue).
 
 Usage:  .venv\Scripts\python.exe tools\ai_label.py
 Runs in batches of 20 and caches answers in data\survey\ai_cache.json, so a

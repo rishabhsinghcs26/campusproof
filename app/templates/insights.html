@@ -15,7 +15,7 @@
 <section class="container section section--tight">
   <div class="chart-grid chart-grid--two">
     <div class="card">
-      <p class="card-title">{% if b.has_labels %}Top issues across all colleges{% else %}Topics rated “bad” most often{% endif %}</p>
+      <p class="card-title">{% if b.has_labels %}Issues raised most, by topic (mixed or bad){% else %}Topics rated “bad” most often{% endif %}</p>
       {% set rows = b.top if b.has_labels else fallback %}
       {% set peak = b.top_max if b.has_labels else fallback_max %}
       {% if rows %}
@@ -41,7 +41,7 @@
 
   {% if b.grid %}
   <div class="card topics-card">
-    <p class="card-title">Top 5 issues by college</p>
+    <p class="card-title">Top 5 issue topics by college</p>
     <div class="heat" style="--cols: {{ colleges | length }}">
       <span></span>{% for c in colleges %}<span class="heat__col">{{ c.name }}</span>{% endfor %}
       {% for row in b.grid %}

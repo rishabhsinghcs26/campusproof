@@ -41,15 +41,26 @@ def labelled(responses, tags):
     return out
 
 
+def matching_quote(response, issue):
+    """The student's answer (of their text answers) that shares the most words with the issue."""
+    issue_words = set(normalise_label(issue).split())
+    answers = [t for t in (response.get("know"), response.get("promise_text"), response.get("extra_costs")) if t and len(t) > 3]
+    if not answers:
+        return None
+    best_answer = max(answers, key=lambda t: (len(issue_words & set(normalise_label(t).split())), len(t)))
+    return short_quote(best_answer)
+
+
 def best(items, wanted):
-    """Most common issue key among items passing `wanted`, with count and a quote."""
-    counts = Counter(tag["key"] for _r, tag in items if wanted(tag))
+    """Most common TOPIC among items passing `wanted` (Gemini's issue wording varies too much
+    to count exact labels), with its count, the clearest issue label and a matching quote."""
+    counts = Counter(tag["topic"] for _r, tag in items if wanted(tag) and tag.get("topic"))
     if not counts:
         return None
-    key, count = counts.most_common(1)[0]
-    examples = [(r, tag) for r, tag in items if tag["key"] == key]
-    response, tag = max(examples, key=lambda e: e[1].get("detail", 1))
-    return {"label": tag["issue"], "count": count, "quote": short_quote(response["know"] or response["all_text"])}
+    topic, count = counts.most_common(1)[0]
+    examples = [(r, tag) for r, tag in items if tag.get("topic") == topic and wanted(tag)]
+    response, tag = max(examples, key=lambda e: (e[1].get("detail", 1), len(e[0]["all_text"])))
+    return {"label": topic, "issue": tag["issue"], "count": count, "quote": matching_quote(response, tag["issue"])}
 
 
 def college_cards(responses, tags, detail):
@@ -61,7 +72,8 @@ def college_cards(responses, tags, detail):
         if not found:
             return {"title": title, "label": None}
         count_text = "one student reported" if singular else f"{found['count']} of {total} students"
-        return {"title": title, "label": found["label"], "count_text": count_text, "quote": found["quote"]}
+        return {"title": title, "label": found["label"], "issue": found.get("issue"),
+                "count_text": count_text, "quote": found["quote"]}
 
     if items:
         problem = best(items, lambda t: t["stance"] in ("bad", "mixed"))
@@ -72,7 +84,7 @@ def college_cards(responses, tags, detail):
         unique_found = None
         if unique:
             r, t = unique[0]
-            unique_found = {"label": t["issue"], "count": 1, "quote": short_quote(r["know"] or r["all_text"])}
+            unique_found = {"label": t["issue"], "count": 1, "quote": matching_quote(r, t["issue"])}
         return [card("Most common problem", problem), card("Biggest strength", strength),
                 card("What confuses students most", confusing), card("Most unique issue", unique_found, singular=True)]
 
@@ -103,10 +115,12 @@ def dashboard(colleges, kept, filtered, tags):
     for college in colleges:
         slug = college["slug"]
         items = labelled(kept.get(slug, []), tags)
-        counter = Counter(t["key"] for _r, t in items if t["stance"] in ("bad", "mixed"))
+        # Count by topic: Gemini words each issue differently, but its topic is one of a fixed list.
+        counter = Counter(t["topic"] for _r, t in items if t["stance"] in ("bad", "mixed") and t.get("topic"))
         per_college[slug] = counter
         issue_counts.update(counter)
-        confusion.update(t["key"] for _r, t in items if t.get("confusing") or any(w in t["key"] for w in CONFUSION_WORDS))
+        confusion.update(t["topic"] for _r, t in items
+                         if t.get("topic") and (t.get("confusing") or any(w in t["key"] for w in CONFUSION_WORDS)))
     top = issue_counts.most_common(8)
     top5 = [key for key, _n in top[:5]]
     peak = max([per_college[c["slug"]][k] for c in colleges for k in top5] or [1]) or 1

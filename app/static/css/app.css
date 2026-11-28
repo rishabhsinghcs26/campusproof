@@ -787,3 +787,4 @@ a:hover { color: var(--accent-strong); text-decoration: underline; text-underlin
   .method-pillars, .method-two { grid-template-columns: 1fr; }
   .method-list li { grid-template-columns: 1fr; gap: 2px; }
 }
+.insight__issue { font-size: var(--fs-small); color: var(--text); margin-top: -4px; }
