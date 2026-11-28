@@ -23,10 +23,11 @@
     <p class="claim-row__text">“{{ result.claim.text }}”</p>
     <div class="claim-row__meta">
       <span class="verdict verdict--{{ result.chip }}">{{ result.verdict_text }}</span>
-      <span class="muted small">Read as: {{ result.metric_name }}{% if result.claim.value is not none %} · {{ result.claim.value | round(2) }}{% endif %}{% if result.claim.year %} · {{ result.claim.year }}{% endif %}</span>
+      <span class="muted small">Read as: {{ result.metric_name }}{% if result.claim.value is string %} · {{ result.claim.value }}{% elif result.claim.value is not none %} · {{ result.claim.value | round(2) }}{% endif %}{% if result.claim.year %} · {{ result.claim.year }}{% endif %}</span>
     </div>
     <p class="small check-official">
-      {% if result.official_value is not none %}Official figure for {{ chosen.name }}: <strong class="num">{{ result.official_value | round(2) }}</strong>{% if result.official_year %} ({{ result.official_year }}){% endif %}
+      {% if result.official_value is string %}Official figure for {{ chosen.name }}: <strong>{{ result.official_value }}</strong>{% if result.source %} · {% if result.source.url %}<a href="{{ result.source.url }}" rel="noopener" target="_blank">{{ result.source.label }}</a>{% else %}{{ result.source.label }}{% endif %}{% endif %}
+      {% elif result.official_value is not none %}Official figure for {{ chosen.name }}: <strong class="num">{{ result.official_value | round(2) }}</strong>{% if result.official_year %} ({{ result.official_year }}){% endif %}
       {% else %}Official figure for {{ chosen.name }}: <span class="muted">Not added yet</span>{% endif %}
     </p>
     {% if result.students_total %}

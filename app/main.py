@@ -252,6 +252,9 @@ CLAIM_METRIC_WORDS = [   # first match wins
 def parse_claim(text):
     """'95% placement in 2025' -> metric, value and year, using simple rules (no AI)."""
     lowered = text.lower()
+    naac = re.search(r"naac\D{0,20}?\b(a\+\+|a\+|a|b\+\+|b\+|b|c)(?![a-z])", lowered)
+    if naac:   # "NAAC A+ accredited" -> compare the grade itself
+        return {"text": text, "metric": "naac_grade", "value": naac.group(1).upper(), "year": None}
     metric = next((m for m, words in CLAIM_METRIC_WORDS if any(w in lowered for w in words)), "other")
     year_match = re.search(r"\b(20\d\d)\b", text)
     without_year = re.sub(r"\b20\d\d\b", " ", text)
@@ -273,12 +276,14 @@ def check_page(request: Request, q: str = "", college: str = ""):
         verdict = scoring.check_claim(claim, chosen.get("official", {}))
         o = chosen.get("official", {})
         official_value = {"median_package": o.get("btech_median_salary_lpa"),
-                          "placement_rate": scoring.official_placement_rate(o)}.get(claim["metric"])
+                          "placement_rate": scoring.official_placement_rate(o),
+                          "naac_grade": o.get("naac_grade")}.get(claim["metric"])
+        source = chosen.get("sources", {}).get("naac_grade") if claim["metric"] == "naac_grade" else None
         # What students of this college said about placements (counted from the survey grid).
         placements = data["results"][chosen["slug"]]["topics"].get("placements", {"good": 0, "mixed": 0, "bad": 0})
         result = {"claim": claim, "verdict_text": VERDICT_TEXT[verdict], "chip": VERDICT_CHIP[verdict],
                   "official_value": official_value, "official_year": o.get("median_year"),
-                  "metric_name": claim["metric"].replace("_", " "),
+                  "metric_name": claim["metric"].replace("_", " "), "source": source,
                   "students": placements, "students_total": sum(placements.values()),
                   "promise": v2data.promise_counts(data["kept"].get(chosen["slug"], []))}
     return page(request, "check.html", {"q": claim_text, "colleges": data["colleges"], "chosen": chosen,

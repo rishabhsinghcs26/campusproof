@@ -39,6 +39,11 @@ def check_claim(claim, official):
     metric, value = claim.get("metric"), claim.get("value")
     if value is None:
         return "no_official_record"
+    if metric == "naac_grade":   # a grade is either the same or not
+        official_grade = official.get("naac_grade")
+        if not official_grade:
+            return "no_official_record"
+        return "matches" if str(value).upper() == str(official_grade).upper() else "contradicts"
     if metric == "median_package":
         official_value, official_year = official.get("btech_median_salary_lpa"), official.get("median_year")
     elif metric == "placement_rate":
