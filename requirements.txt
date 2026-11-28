@@ -6,3 +6,5 @@ uvicorn==0.54.0                   # server that runs the FastAPI app
 Jinja2==3.1.6                     # HTML templates
 mysql-connector-python==26.10.0   # talks to MySQL with plain SQL (no ORM)
 python-dotenv==1.2.4              # reads settings and secrets from .env
+openpyxl==3.1.5                   # reads the survey if it is an Excel file
+pytest==9.2.0                     # runs the tests in tests/

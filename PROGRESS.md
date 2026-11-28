@@ -7,6 +7,7 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 | Step | Status | How it was checked |
 |---|---|---|
 | 0. Health check | ✅ | Repo connected in `C:\campusproof`, identity set for this repo, `.gitignore` covers `.env` and `data/survey/` (`git check-ignore`), push dry-run OK, tag `pre-v2` pushed, venv (Python 3.15) installed, app starts (`/`, `/college/northfield`, `/method` return 200). **`.env` missing** (needs MySQL password + Gemini key), **no survey file yet**. |
+| 1. Survey import + flags + `colleges.json` | 🟡 | `tools/import_survey.py` reads CSV or .xlsx, drops name/email, keeps consented rows, normalises college names via aliases (unknown → needs review), flags junk / too short / duplicate / straight-lining / team test. 3 tests pass on made-up rows. **Not yet run on the real survey (file not in `data/survey/` yet).** `data/colleges.json` has GLA University only; every other college comes after the survey run. |
 
 ## Rishabh: read this first (summary written while you were away, 24 Nov 2026)
 

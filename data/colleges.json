@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "gla-university",
+    "name": "GLA University",
+    "city": "Mathura",
+    "aliases": ["gla", "gla university", "g.l.a", "g.l.a.", "gla univ", "gla mathura", "gla greater noida", "gla university mathura"],
+    "official": {
+      "nirf_engineering_band": "151-200", "nirf_year": 2025,
+      "naac_grade": null, "nba_accredited": null,
+      "btech_median_salary_lpa": null, "median_year": null,
+      "graduating_min_time": null, "placed": null,
+      "annual_tuition_btech_inr": null,
+      "disclosure": {
+        "nirf_data_public": null, "median_disclosed": null,
+        "fee_structure_public": null, "naac_report_public": null,
+        "data_within_2_years": null
+      }
+    },
+    "claims": [],
+    "alumni": [],
+    "sources": {
+      "nirf_engineering_band": {"label": "NIRF 2025 Engineering ranking", "url": "", "page": null}
+    }
+  }
+]
