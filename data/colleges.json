@@ -3,23 +3,207 @@
     "slug": "gla-university",
     "name": "GLA University",
     "city": "Mathura",
-    "aliases": ["gla", "gla university", "g.l.a", "g.l.a.", "gla univ", "gla mathura", "gla greater noida", "gla university mathura"],
+    "aliases": [
+      "gla",
+      "gla university",
+      "g.l.a",
+      "g.l.a.",
+      "gla univ",
+      "gla mathura",
+      "gla greater noida",
+      "gla university mathura",
+      "gla university greater noida",
+      "gla noida",
+      "gla university noida",
+      "gla university, greater noida"
+    ],
     "official": {
-      "nirf_engineering_band": "151-200", "nirf_year": 2025,
-      "naac_grade": null, "nba_accredited": null,
-      "btech_median_salary_lpa": null, "median_year": null,
-      "graduating_min_time": null, "placed": null,
+      "nirf_engineering_band": "151-200",
+      "nirf_year": 2025,
+      "naac_grade": null,
+      "nba_accredited": null,
+      "btech_median_salary_lpa": null,
+      "median_year": null,
+      "graduating_min_time": null,
+      "placed": null,
       "annual_tuition_btech_inr": null,
       "disclosure": {
-        "nirf_data_public": null, "median_disclosed": null,
-        "fee_structure_public": null, "naac_report_public": null,
+        "nirf_data_public": null,
+        "median_disclosed": null,
+        "fee_structure_public": null,
+        "naac_report_public": null,
         "data_within_2_years": null
       }
     },
     "claims": [],
     "alumni": [],
     "sources": {
-      "nirf_engineering_band": {"label": "NIRF 2025 Engineering ranking", "url": "", "page": null}
+      "nirf_engineering_band": {
+        "label": "NIRF 2025 Engineering ranking",
+        "url": "",
+        "page": null
+      }
     }
+  },
+  {
+    "slug": "gniot",
+    "name": "GNIOT Group of Institutions",
+    "city": "Greater Noida",
+    "aliases": [
+      "gniot",
+      "gniot institute of professional studies",
+      "gniot institute of professional studies, greater noida",
+      "gniot group of institution",
+      "gniot group of institutions",
+      "gniot of institutions of professional studies",
+      "greater noida institute of technology",
+      "greater noida institute of technology(gniot)",
+      "greater noida noida institute of technology"
+    ],
+    "official": {
+      "nirf_engineering_band": null,
+      "nirf_year": null,
+      "naac_grade": null,
+      "nba_accredited": null,
+      "btech_median_salary_lpa": null,
+      "median_year": null,
+      "graduating_min_time": null,
+      "placed": null,
+      "annual_tuition_btech_inr": null,
+      "disclosure": {
+        "nirf_data_public": null,
+        "median_disclosed": null,
+        "fee_structure_public": null,
+        "naac_report_public": null,
+        "data_within_2_years": null
+      }
+    },
+    "claims": [],
+    "alumni": [],
+    "sources": {}
+  },
+  {
+    "slug": "bennett-university",
+    "name": "Bennett University",
+    "city": null,
+    "aliases": [
+      "bennett",
+      "bennett university"
+    ],
+    "official": {
+      "nirf_engineering_band": null,
+      "nirf_year": null,
+      "naac_grade": null,
+      "nba_accredited": null,
+      "btech_median_salary_lpa": null,
+      "median_year": null,
+      "graduating_min_time": null,
+      "placed": null,
+      "annual_tuition_btech_inr": null,
+      "disclosure": {
+        "nirf_data_public": null,
+        "median_disclosed": null,
+        "fee_structure_public": null,
+        "naac_report_public": null,
+        "data_within_2_years": null
+      }
+    },
+    "claims": [],
+    "alumni": [],
+    "sources": {}
+  },
+  {
+    "slug": "avinash-college-of-commerce",
+    "name": "Avinash College of Commerce",
+    "city": null,
+    "aliases": [
+      "avinash",
+      "avinash college of commerce",
+      "avanish",
+      "avinash clg",
+      "avinash lb nagar"
+    ],
+    "official": {
+      "nirf_engineering_band": null,
+      "nirf_year": null,
+      "naac_grade": null,
+      "nba_accredited": null,
+      "btech_median_salary_lpa": null,
+      "median_year": null,
+      "graduating_min_time": null,
+      "placed": null,
+      "annual_tuition_btech_inr": null,
+      "disclosure": {
+        "nirf_data_public": null,
+        "median_disclosed": null,
+        "fee_structure_public": null,
+        "naac_report_public": null,
+        "data_within_2_years": null
+      }
+    },
+    "claims": [],
+    "alumni": [],
+    "sources": {}
+  },
+  {
+    "slug": "amity-university",
+    "name": "Amity University",
+    "city": null,
+    "aliases": [
+      "amity",
+      "amity university"
+    ],
+    "official": {
+      "nirf_engineering_band": null,
+      "nirf_year": null,
+      "naac_grade": null,
+      "nba_accredited": null,
+      "btech_median_salary_lpa": null,
+      "median_year": null,
+      "graduating_min_time": null,
+      "placed": null,
+      "annual_tuition_btech_inr": null,
+      "disclosure": {
+        "nirf_data_public": null,
+        "median_disclosed": null,
+        "fee_structure_public": null,
+        "naac_report_public": null,
+        "data_within_2_years": null
+      }
+    },
+    "claims": [],
+    "alumni": [],
+    "sources": {}
+  },
+  {
+    "slug": "psit-college-of-higher-education",
+    "name": "PSIT College of Higher Education",
+    "city": null,
+    "aliases": [
+      "psit",
+      "psit college of higher education",
+      "psit college higher education"
+    ],
+    "official": {
+      "nirf_engineering_band": null,
+      "nirf_year": null,
+      "naac_grade": null,
+      "nba_accredited": null,
+      "btech_median_salary_lpa": null,
+      "median_year": null,
+      "graduating_min_time": null,
+      "placed": null,
+      "annual_tuition_btech_inr": null,
+      "disclosure": {
+        "nirf_data_public": null,
+        "median_disclosed": null,
+        "fee_structure_public": null,
+        "naac_report_public": null,
+        "data_within_2_years": null
+      }
+    },
+    "claims": [],
+    "alumni": [],
+    "sources": {}
   }
 ]

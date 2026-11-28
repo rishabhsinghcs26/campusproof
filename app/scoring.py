@@ -142,15 +142,25 @@ def nirf_points(band):
     return None
 
 
-def pillar_infra(college, responses):
+def student_infra_mean(responses):
+    """(mean, number of students who rated labs / hostel / campus life) before the Bayesian step."""
+    per_student = []
+    for r in responses:
+        points = [cfg.ANSWER_POINTS[r["grid"][t]] for t in cfg.STUDENT_INFRA_TOPICS if r["grid"].get(t) in cfg.ANSWER_POINTS]
+        if points:
+            per_student.append(sum(points) / len(points))
+    if not per_student:
+        return None, 0
+    return sum(per_student) / len(per_student), len(per_student)
+
+
+def pillar_infra(college, student_score):
+    """student_score: the students' infrastructure rating, already Bayesian-smoothed (or None)."""
     official = college.get("official", {})
     naac = official.get("naac_grade")
     naac_score = cfg.NAAC_POINTS.get(naac) if naac else None
     nba = official.get("nba_accredited")
     nba_score = None if nba is None else (100 if nba else 0)
-    infra_points = [cfg.ANSWER_POINTS[r["grid"][t]] for r in responses for t in cfg.STUDENT_INFRA_TOPICS
-                    if r["grid"].get(t) in cfg.ANSWER_POINTS]
-    student_score = sum(infra_points) / len(infra_points) if infra_points else None
     parts = cfg.P4_PARTS
     return weighted_average([
         (naac_score, parts["naac"]),
@@ -180,17 +190,22 @@ def score_all(colleges, responses_by_college, detail):
     raw = {c["slug"]: raw_student_mean(responses_by_college.get(c["slug"], []), detail) for c in colleges}
     means = [mean for mean, _n in raw.values() if mean is not None]
     prior = sum(means) / len(means) if means else None      # C: average across all colleges
+    # The same Bayesian step for the students' infrastructure rating inside Pillar 4.
+    infra_raw = {c["slug"]: student_infra_mean(responses_by_college.get(c["slug"], [])) for c in colleges}
+    infra_means = [mean for mean, _n in infra_raw.values() if mean is not None]
+    infra_prior = sum(infra_means) / len(infra_means) if infra_means else None
 
     results = {}
     for college in colleges:
         responses = responses_by_college.get(college["slug"], [])
         mean, n = raw[college["slug"]]
+        infra_mean, infra_n = infra_raw[college["slug"]]
         official_score, verdicts = pillar_official(college)
         pillars = {
             "official": official_score,
             "students": bayesian(mean, n, prior),
             "alumni": pillar_alumni(college),
-            "infra": pillar_infra(college, responses),
+            "infra": pillar_infra(college, bayesian(infra_mean, infra_n, infra_prior)),
         }
         score = weighted_average([(pillars[k], cfg.PILLARS[k]["weight"]) for k in pillars])
         available = sum(1 for v in pillars.values() if v is not None)

@@ -1,4 +1,4 @@
-"""Import our Google Form export into data/survey/clean.json (git-ignored).
+r"""Import our Google Form export into data/survey/clean.json (git-ignored).
 
 Usage (from the project folder):
     .venv\Scripts\python.exe tools\import_survey.py                 # finds the file in data\survey\

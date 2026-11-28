@@ -18,3 +18,5 @@ Thumbs.db
 
 # Student survey responses: private, never commit
 data/survey/
+Survey/
+*.xlsx

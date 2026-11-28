@@ -7,7 +7,7 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 | Step | Status | How it was checked |
 |---|---|---|
 | 0. Health check | ✅ | Repo connected in `C:\campusproof`, identity set for this repo, `.gitignore` covers `.env` and `data/survey/` (`git check-ignore`), push dry-run OK, tag `pre-v2` pushed, venv (Python 3.15) installed, app starts (`/`, `/college/northfield`, `/method` return 200). **`.env` missing** (needs MySQL password + Gemini key), **no survey file yet**. |
-| 1. Survey import + flags + `colleges.json` | 🟡 | `tools/import_survey.py` reads CSV or .xlsx, drops name/email, keeps consented rows, normalises college names via aliases (unknown → needs review), flags junk / too short / duplicate / straight-lining / team test. 3 tests pass on made-up rows. **Not yet run on the real survey (file not in `data/survey/` yet).** `data/colleges.json` has GLA University only; every other college comes after the survey run. |
+| 1. Survey import + flags + `colleges.json` | ✅ | `tools/import_survey.py` reads CSV or .xlsx, drops name/email, keeps consented rows, normalises college names via aliases (unknown → needs review), flags junk / too short / duplicate / straight-lining / team test. 3 tests pass on made-up rows. **Run on the real survey:** 52 rows, all consented, all matched to 6 colleges (B10), 3 flagged (2 same answer for every question, 1 duplicate). Column map checked by hand; "Did it turn out true?" and the internship question were fixed. |
 | 2. Scoring engine | ✅ | `app/scoring_config.py` (all weights) + `app/scoring.py`: 4 pillars, claim rules (±5% / 15%, year + median-vs-average check), disclosure share, Bayesian average (m = 10), half weight for low detail, missing parts re-weighted, tiers by points, confidence apart, fit score. 7 formula tests pass (10 total). |
 | 3. Home search + college cards | ✅ | Search with suggestions over name, city and aliases (`/api/search`), 3 quiet entry points, college cards with score, tier chip, confidence, review count. Checked in the browser with a made-up survey file (kept outside the repo). |
 | 4. College page | ✅ | Header with score ring, tier, confidence line; pillar bars, promise donut, internship donut (seniors), topic stacks; 5 official tiles ("Not added yet" when missing, source + year when present); claims with verdicts; reviews with year/course chips; "Filtered out (N) – why?". `/college/nope` → 404. |
@@ -19,7 +19,8 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 
 ### To go live with real data (Rishabh, in this order)
 1. Copy `.env.example` to `.env`; type the MySQL password and `GEMINI_API_KEY` yourself.
-2. Put the form export in `data\survey\` (CSV or .xlsx). Add your own trial row to `data\surveyeview_overrides.json` as `{"ids": ["R<row number>"]}` or `{"timestamps": ["<exact timestamp>"]}`.
+2. Put the form export in `data\survey\` (CSV or .xlsx). Add your own trial row to `data\survey
+eview_overrides.json` as `{"ids": ["R<row number>"]}` or `{"timestamps": ["<exact timestamp>"]}`.
 3. Run `tools\import_survey.py`: check the column map and the "NEEDS REVIEW" names; add missing colleges/aliases to `data\colleges.json`, then run it again.
 4. Run `toolsi_label.py`, then `toolsi_summaries.py`, then `tools\import_v2.py`.
 5. Akshat fills `null` fields in `data/colleges.json` (NAAC, NBA, median + year, placed / graduated, tuition, disclosure, claims, alumni) with a `sources` entry for each.

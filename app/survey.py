@@ -24,10 +24,11 @@ FIELD_RULES = [
     ("email", [["email"]]),
     ("consent", [["consent"], ["i agree"], ["agree"]]),
     ("college", [["college"], ["university"], ["institute"]]),
-    ("promise_true", [["promise", "true"], ["promise", "kept"], ["did it come"]]),
+    ("promise_true", [["promise", "true"], ["promise", "kept"], ["did it come"], ["turn out true"]]),
     ("promise_text", [["promise"], ["told", "admission"]]),
     ("placements_match", [["placement", "match"], ["placement", "claim"], ["placement", "advertis"]]),
-    ("internship_source", [["internship", "where"], ["internship", "how"], ["internship", "got"], ["internship", "through"]]),
+    ("opportunities", [["opportunit"]]),
+    ("internship_source", [["internship", "so far"], ["done an internship"], ["internship", "where"], ["internship", "how"], ["internship", "got"], ["internship", "through"]]),
     ("internship_other", [["internship"]]),
     ("extra_costs", [["extra"], ["hidden"]]),
     ("cost_vs_told", [["cost"], ["fee"]]),
@@ -37,10 +38,15 @@ FIELD_RULES = [
     ("name", [["name"]]),
 ]
 # Free-text fields that are shown as reviews and checked for junk/duplicates.
-TEXT_FIELDS = ["know", "promise_text", "extra_costs", "placements_match", "cost_vs_told"]
+TEXT_FIELDS = ["know", "promise_text", "extra_costs"]
+# Multiple-choice answers kept as they are (not review text).
+CHOICE_FIELDS = ["placements_match", "cost_vs_told"]
 
 GRID_HEADER = re.compile(r"\[(.+?)\]\s*$")
-TEST_WORDS = re.compile(r"^\W*(test(ing)?|asdf\w*|qwer\w*|abc|xyz|hello|hi|na|n/?a|none|nil|nothing|lorem.*|\.+|-+)\W*$", re.I)
+# Clearly a test entry, wherever it appears.
+TEST_WORDS = re.compile(r"^\W*(test(ing)?|asdf\w*|qwer\w*|lorem.*)\W*$", re.I)
+# Just means "nothing to add": junk only if the whole response is empty otherwise.
+EMPTY_WORDS = re.compile(r"^\W*(abc|xyz|hello|hi|na|n/?a|none|nil|nothing|no|\.+|-+)\W*$", re.I)
 
 
 # ---------- 1. Reading the file ------------------------------------------------
@@ -158,7 +164,7 @@ def looks_like_junk(text):
     """'test', 'asdf', 'hjkhjk' and similar keyboard mashes."""
     if not text:
         return False
-    if TEST_WORDS.match(text):
+    if TEST_WORDS.match(text) or EMPTY_WORDS.match(text):
         return True
     letters = re.sub(r"[^a-z]", "", text.lower())
     vowels = sum(letters.count(v) for v in "aeiou")
@@ -175,7 +181,7 @@ def flag_responses(responses, team_test_ids=()):
 
         if response["id"] in team_test_ids:
             reason = "team_test"
-        elif looks_like_junk(response["know"]) or (looks_like_junk(text) and not grid_values):
+        elif TEST_WORDS.match(response["know"] or "") or (looks_like_junk(text) and not grid_values):
             reason = "junk"
         elif len(text) < cfg.JUNK_MIN_CHARS and not grid_values:
             reason = "too_short"
@@ -235,7 +241,7 @@ def build_responses(headers, rows, colleges, column_overrides=None, team_test=No
             needs_review[key] = needs_review.get(key, 0) + 1
             continue
 
-        texts = {field: values.get(field, "") for field in TEXT_FIELDS}
+        texts = {field: values.get(field, "") for field in TEXT_FIELDS + CHOICE_FIELDS}
         responses.append({
             "id": response_id,
             "college": slug,
@@ -245,7 +251,7 @@ def build_responses(headers, rows, colleges, column_overrides=None, team_test=No
             "promise_true": yes_partly_no(values.get("promise_true", "")),
             "internship": internship_bucket(values.get("internship_source", "")),
             **texts,
-            "all_text": " ".join(t for t in texts.values() if t).strip(),
+            "all_text": " ".join(texts[f] for f in TEXT_FIELDS if texts[f]).strip(),
         })
 
     flag_responses(responses, test_ids)

@@ -41,7 +41,9 @@ def test_missing_pillars_are_reweighted_and_tiers_by_points():
 def test_infra_pillar_and_nirf_bands():
     college = {"official": {"naac_grade": "A+", "nirf_engineering_band": "151-200", "nba_accredited": None}}
     # NAAC 90 (0.4) + NIRF 65 (0.2), NBA and student rows missing -> (36 + 13) / 0.6
-    assert round(scoring.pillar_infra(college, [])) == 82
+    assert round(scoring.pillar_infra(college, None)) == 82
+    # With a student rating of 50: (36 + 13 + 0.2 * 50) / 0.8 = 73.75
+    assert round(scoring.pillar_infra(college, 50), 2) == 73.75
     assert scoring.nirf_points("51-100") == 100
 
 

@@ -46,3 +46,9 @@ def test_flags():
     ], team_test={"ids": ["R7"]})
     reasons = {r["id"]: r["excluded_reason"] for r in result["responses"]}
     assert reasons == {"R2": None, "R3": "duplicate", "R4": "junk", "R5": "straight_line", "R6": None, "R7": "team_test"}
+
+
+def test_na_with_grid_answers_is_kept():
+    # "NA" in one optional box is not junk when the student answered the grid.
+    result = run([row(know="NA")])
+    assert result["responses"][0]["excluded_reason"] is None
