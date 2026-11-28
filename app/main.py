@@ -14,7 +14,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app import config, insights, scoring, scoring_config, search, v2data
+from app import ai, config, explain, insights, scoring, scoring_config, search, v2data
 from app.formatting import register_filters
 
 APP_DIR = Path(__file__).resolve().parent
@@ -158,6 +158,7 @@ def college_page(request: Request, slug: str):
                       "text": r["all_text"][:140]} for r in filtered],
         "low_detail": sum(1 for r in kept if data["detail"].get(r["id"]) == 0),
         "insights": insights.college_cards(kept, data["tags"], data["detail"]) if kept else None,
+        "summary": explain.cached_summary(slug),
     })
 
 
@@ -173,6 +174,56 @@ def insights_page(request: Request):
     fallback = sorted(((scoring_config.TOPICS.get(k, (k,))[0], n) for k, n in topic_bad.items() if n), key=lambda x: -x[1])[:8]
     return page(request, "insights.html", {"b": board, "colleges": data["colleges"], "fallback": fallback,
                                            "fallback_max": fallback[0][1] if fallback else 1})
+
+
+# ---------- Find my fit -------------------------------------------------------------
+FIT_PHRASES = {
+    "official": "claims and placements hold up",
+    "students": "strong student reviews",
+    "alumni": "alumni records back the claims",
+    "infra": "good infrastructure and accreditation",
+    "afford": "within budget",
+}
+
+
+def fit_reason(factors, sliders):
+    """One line from the two factors that add most to this student's fit score."""
+    ranked = sorted((k for k in factors if factors[k] is not None and sliders.get(k)),
+                    key=lambda k: -(factors[k] * sliders[k]))
+    reasons = [FIT_PHRASES[k] for k in ranked[:2] if factors[k] >= 60]
+    if factors.get("afford") is not None and factors["afford"] < 100:
+        reasons.append("above your budget")
+    return (", ".join(reasons) or "no clear strength on what you chose").capitalize()
+
+
+@app.get("/fit")
+def fit_page(request: Request, official: int = 3, students: int = 3, alumni: int = 3, infra: int = 3,
+             afford: int = 3, budget: int = 0, expected: float = 0, go: int = 0):
+    raw = {"official": official, "students": students, "alumni": alumni, "infra": infra, "afford": afford}
+    sliders = {k: max(0, min(5, v)) for k, v in raw.items()}
+    matches = []
+    if go:
+        data = v2data.load()
+        for college in data["colleges"]:
+            result = data["results"][college["slug"]]
+            score, factors, _package = scoring.fit_score(result, college.get("official", {}), sliders,
+                                                         budget or None, expected or None)
+            matches.append({
+                "college": college, "fit": score, "result": result, "reason": fit_reason(factors, sliders),
+                "missing": [scoring_config.FIT_FACTORS[k] for k, v in factors.items() if v is None and sliders.get(k)],
+            })
+        matches.sort(key=lambda m: (m["fit"] is None, -(m["fit"] or 0)))
+    return page(request, "fit.html", {"sliders": sliders, "budget": budget, "expected": expected,
+                                      "matches": matches, "go": go})
+
+
+# ---------- Ask CampusProof ------------------------------------------------------------
+@app.get("/ask")
+def ask_page(request: Request, q: str = ""):
+    question = q.strip()[:300]
+    answer, status = explain.ask(question) if question else (None, None)
+    return page(request, "ask.html", {"question": question, "answer": answer, "status": status,
+                                      "online": ai.available()})
 
 
 # ---------- Screens still to come -------------------------------------------------

@@ -13,6 +13,8 @@
 | B5 | Charts: Chart.js or plain SVG/CSS? | **Plain SVG + CSS** (score ring, donuts, pillar bars, stacked topic bars), only our token colours. | No download, works offline, nothing to load, and every chart is ~10 lines you can explain. Looks the same to users. |
 | B6 | The M0 fictional preview colleges (Northfield etc.) on Home. | **Removed from Home and search.** Only colleges in `data/colleges.json` show. `sample_data.py` stays in the repo, unused. | V2 shows real survey data; mixing in fictional colleges would confuse judges. |
 | B7 | Expected package in Find my fit (spec lists it as an input, not a slider). | Folded into the "Placements & claims" factor: average of Pillar 1 and package fit. | Keeps 5 sliders as in the spec, and the student's package wish still changes the ranking. |
+| B8 | Ask: POST form or GET link? | **GET** (`/ask?q=...`), 300-character limit. | POST needs an extra package (python-multipart); answers are cached, so GET is safe, and a question can be shared as a link in the demo. |
+| B9 | Should the college page call Gemini while loading? | **No.** It shows only a cached summary; `tools/ai_summaries.py` makes them ahead of time. | A slow or offline API never slows the demo. |
 
 Newest first. "Rishabh" = decided by Rishabh. "Internal" = small technical choice made while building, explained so it can be defended to judges.
 

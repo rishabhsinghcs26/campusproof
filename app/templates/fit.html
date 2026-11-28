@@ -1,0 +1,49 @@
+{# Find my fit: the student sets what matters; the ranking follows their weights. #}
+{% extends "base.html" %}
+{% block title %}Find my fit · CampusProof{% endblock %}
+
+{% block content %}
+<section class="container college-head">
+  <h1 class="college-head__name">Find my fit</h1>
+  <p class="college-head__meta">Set what matters to you. The ranking follows your weights.</p>
+</section>
+
+<section class="container section section--tight fit-layout">
+  <form class="card fit-form" action="/fit" method="get">
+    <input type="hidden" name="go" value="1">
+    {% for key, label in sc.FIT_FACTORS.items() %}
+    <label class="fit-slider">
+      <span class="fit-slider__head"><span>{{ label }}</span><output class="num" id="out-{{ key }}">{{ sliders[key] }}</output></span>
+      <input type="range" name="{{ key }}" min="0" max="5" step="1" value="{{ sliders[key] }}"
+             oninput="document.getElementById('out-{{ key }}').value = this.value">
+    </label>
+    {% endfor %}
+    <label class="fit-field"><span>Max yearly fee (₹)</span>
+      <input class="fit-input num" type="number" name="budget" min="0" step="10000" value="{{ budget if budget else '' }}" placeholder="e.g. 200000"></label>
+    <label class="fit-field"><span>Expected package (LPA)</span>
+      <input class="fit-input num" type="number" name="expected" min="0" step="0.5" value="{{ expected if expected else '' }}" placeholder="e.g. 6"></label>
+    <button class="button" type="submit">Show my matches</button>
+  </form>
+
+  <div class="fit-results">
+    {% if go %}
+      {% for m in matches %}
+      <a class="card fit-match" href="/college/{{ m.college.slug }}">
+        <div class="fit-match__top">
+          <div>
+            <h2 class="college-card__name">{{ m.college.name }}</h2>
+            <p class="fit-match__reason">{{ m.reason }}</p>
+          </div>
+          <div class="fit-match__score">
+            {% if m.fit is not none %}<span class="num">{{ m.fit }}</span><span class="fit-match__of">fit</span>{% else %}<span class="muted small">Not enough data</span>{% endif %}
+          </div>
+        </div>
+        <p class="score-card__meta">CampusProof Score {{ m.result.score if m.result.score is not none else "—" }}{% if m.result.tier %} · {{ m.result.tier }}{% endif %} · {{ m.result.review_count }} reviews{% if m.missing %} · Not enough data: {{ m.missing | join(", ") }}{% endif %}</p>
+      </a>
+      {% else %}<p class="empty-inline">No colleges added yet.</p>{% endfor %}
+    {% else %}
+      <p class="empty-inline">Set your weights and press “Show my matches”.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

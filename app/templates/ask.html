@@ -1,0 +1,29 @@
+{# Ask CampusProof: answers only from our computed data. #}
+{% extends "base.html" %}
+{% block title %}Ask CampusProof{% endblock %}
+
+{% block content %}
+<section class="container college-head ask">
+  <h1 class="college-head__name">Ask CampusProof</h1>
+  <p class="college-head__meta">Answers come only from our scores, survey and official data.</p>
+
+  <form class="search ask__form" action="/ask" method="get">
+    <label class="visually-hidden" for="ask-input">Your question</label>
+    <div class="search__field">
+      <input id="ask-input" class="search__input ask__input" type="text" name="q" maxlength="300"
+             value="{{ question }}" placeholder="e.g. Which college has the most hostel complaints?" autocomplete="off">
+    </div>
+  </form>
+
+  {% if status == "offline" %}
+    <div class="card ask__answer"><p class="muted">Ask is offline right now. Every score and review is still on the college pages.</p></div>
+  {% elif answer %}
+    <div class="card ask__answer">
+      <p class="label">Answer from our data</p>
+      <p class="ask__text">{{ answer }}</p>
+    </div>
+  {% elif not online %}
+    <p class="muted small ask__note">Ask is offline right now.</p>
+  {% endif %}
+</section>
+{% endblock %}
