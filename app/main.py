@@ -198,11 +198,23 @@ def fit_reason(factors, sliders):
     return (", ".join(reasons) or "no clear strength on what you chose").capitalize()
 
 
+def to_number(text, default=0.0):
+    """Form boxes can arrive empty or odd ('', 'abc', '1.5e3'): never crash, just treat as not set."""
+    try:
+        value = float(str(text).replace(",", "").strip())
+    except ValueError:
+        return default
+    return value if 0 <= value < 1e12 else default     # rejects NaN, infinity and negatives
+
+
 @app.get("/fit")
-def fit_page(request: Request, official: int = 3, students: int = 3, alumni: int = 3, infra: int = 3,
-             afford: int = 3, budget: int = 0, expected: float = 0, go: int = 0):
+def fit_page(request: Request, official: str = "3", students: str = "3", alumni: str = "3", infra: str = "3",
+             afford: str = "3", budget: str = "", expected: str = "", go: str = ""):
     raw = {"official": official, "students": students, "alumni": alumni, "infra": infra, "afford": afford}
-    sliders = {k: max(0, min(5, v)) for k, v in raw.items()}
+    sliders = {k: int(max(0, min(5, to_number(v, 3)))) for k, v in raw.items()}
+    budget = int(to_number(budget)) or 0
+    expected = round(to_number(expected), 2) or 0
+    go = bool(to_number(go))
     matches = []
     if go:
         data = v2data.load()
