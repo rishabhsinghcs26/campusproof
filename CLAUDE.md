@@ -1,7 +1,8 @@
 # CLAUDE.md: read this first
 
 Before doing anything in this project, read these three files in order:
-1. `CAMPUSPROOF_BUILD_SPEC.md`: the source of truth. If a decision changes, update it first, then the code.
+0. `CAMPUSPROOF_V2.md`: the Version 2 plan. It overrides the build spec where they differ.
+1. `CAMPUSPROOF_BUILD_SPEC.md`: the original spec. If a decision changes, update it first, then the code.
 2. `PROGRESS.md`: what is done, what was verified by running it, and what is untested.
 3. `DECISIONS.md`: every decision so far, with the reason.
 
@@ -21,7 +22,7 @@ Rishabh (first-year B.Tech CSE, GLA University) knows Python and MySQL at a basi
 - Every screen reuses `app/static/css/tokens.css` and the macros in `app/templates/components/`. Add no new colours outside tokens.css.
 - One milestone at a time. After each: run it, commit, update `PROGRESS.md`, then stop for Rishabh's approval.
 
-## Commands (Windows, from `D:\CampusProof`)
+## Commands (Windows, from `C:\campusproof`)
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt   # install packages
 .venv\Scripts\python.exe tools\setup_db.py                     # create DB + load schema and seeds

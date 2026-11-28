@@ -1,5 +1,15 @@
 # Decisions log
 
+## 28 Nov 2026: Version 2
+- **Rishabh:** Version 2 adopted on 28 Nov: 4-pillar CampusProof Score, tiers by points, survey reviews shown, Find my fit, AI summary, Ask CampusProof chat. `CAMPUSPROOF_V2.md` overrides `CAMPUSPROOF_BUILD_SPEC.md` where they differ.
+
+### Decided while Rishabh was busy
+| # | Question | What I chose | Why |
+|---|---|---|---|
+| B1 | This laptop had only `CAMPUSPROOF_V2.md` in `C:\campusproof` (no git, no code). | Connected the folder to the GitHub repo (init + fetch + checkout `main`) instead of cloning elsewhere. | Keeps the V2 file where it was and works in the folder you named. |
+| B2 | The V2 brief says to reuse `ai.py` and the claim checker. | They were never built (only M0 exists). Gemini calls are new in `app/ai.py`; "Check a claim" stays a placeholder unless time is left. | Building them now would push the scoring and college pages past the 60 minutes. |
+| B3 | Python 3.12 is not installed here; 3.15 is. | venv uses Python 3.15; every pinned package installed fine. Excel is read with `openpyxl` (no pandas). | pandas adds a heavy dependency; the CSV module plus openpyxl is enough and easier to explain. |
+
 Newest first. "Rishabh" = decided by Rishabh. "Internal" = small technical choice made while building, explained so it can be defended to judges.
 
 ## Decided while Rishabh was away (from 24 Nov 2026, evening)

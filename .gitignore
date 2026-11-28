@@ -15,3 +15,6 @@ Thumbs.db
 
 # Claude Code personal settings (launch.json is shared on purpose)
 .claude/settings.local.json
+
+# Student survey responses: private, never commit
+data/survey/

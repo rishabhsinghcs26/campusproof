@@ -2,6 +2,12 @@
 
 Legend: ✅ done and **verified by running it** · 🟡 done but **untested** · ⏳ not started
 
+## Version 2 (28 Nov 2026)
+
+| Step | Status | How it was checked |
+|---|---|---|
+| 0. Health check | ✅ | Repo connected in `C:\campusproof`, identity set for this repo, `.gitignore` covers `.env` and `data/survey/` (`git check-ignore`), push dry-run OK, tag `pre-v2` pushed, venv (Python 3.15) installed, app starts (`/`, `/college/northfield`, `/method` return 200). **`.env` missing** (needs MySQL password + Gemini key), **no survey file yet**. |
+
 ## Rishabh: read this first (summary written while you were away, 24 Nov 2026)
 
 **M0 is done and pushed** to the private repo github.com/rishabhsinghcs26/campusproof. Nothing beyond M0 was built. M1 waits for your approval and the event's pre-building rule.
