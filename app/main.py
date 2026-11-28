@@ -1,13 +1,10 @@
-"""CampusProof AI: web routes.
+"""CampusProof: web routes (Version 2).
 
 Run:  .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload
 Then open http://127.0.0.1:8000
 
-Each route gathers plain data (dicts and lists), then hands it to a Jinja2
-template in app/templates. Routes never build HTML themselves.
-
-M0 note: data comes from app/sample_data.py (fictional colleges, all tagged
-Sample). From M2 it comes from MySQL through app/db.py; templates stay the same.
+Each route gathers plain data (dicts and lists) from app/v2data.py, then hands
+it to a Jinja2 template in app/templates. Routes never build HTML themselves.
 """
 from pathlib import Path
 from urllib.parse import quote
@@ -17,45 +14,73 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app import config, sample_data, search, voice
+from app import config, scoring, scoring_config, search, v2data
 from app.formatting import register_filters
 
 APP_DIR = Path(__file__).resolve().parent
 
-app = FastAPI(title="CampusProof AI")
+app = FastAPI(title="CampusProof")
 app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
 
 templates = Jinja2Templates(directory=APP_DIR / "templates")
 register_filters(templates.env)
-templates.env.globals["config"] = config      # verdict labels, topics, thresholds
+templates.env.globals["config"] = config      # older M0 labels (verdicts, topics)
+templates.env.globals["sc"] = scoring_config   # V2 weights, thresholds, topic names
 
 
-# ---------- Home (S1) ----------------------------------------------------------
+def page(request, name, context, status_code=200):
+    return templates.TemplateResponse(request, name, context, status_code=status_code)
+
+
+def not_found(request):
+    return page(request, "message.html", {
+        "title": "We don't have this college yet",
+        "text": "Only colleges from our survey and official data are listed.",
+    }, status_code=404)
+
+
+# ---------- Home: search first ---------------------------------------------------
 @app.get("/")
 def home(request: Request, q: str = ""):
-    return templates.TemplateResponse(request, "home.html", {
-        "featured": sample_data.featured_colleges(),
-        "no_match": q.strip(),          # set when a search found nothing
-    })
+    data = v2data.load()
+    cards = [v2data.card_summary(c, data["results"][c["slug"]]) for c in data["colleges"]]
+    cards.sort(key=lambda c: (c["score"] is None, -(c["score"] or 0)))
+    return page(request, "home.html", {"cards": cards, "no_match": q.strip()})
+
+
+def college_matches(query, limit=6):
+    """Colleges whose name, city or any alias contains every word typed."""
+    words = query.lower().split()
+    if not words:
+        return []
+    found = []
+    for college in v2data.load()["colleges"]:
+        text = " ".join([college["name"], college.get("city") or "", *college.get("aliases", [])]).lower()
+        if all(word in text for word in words):
+            found.append(college)
+    return found[:limit]
 
 
 @app.get("/api/search")
 def api_search(q: str = ""):
     """Suggestions for the search bar, as JSON (used by static/js/search.js)."""
-    query = q.strip()
-    matches = search.match_colleges(query, sample_data.all_colleges())
+    query = q.strip()[:120]
+    results = v2data.load()["results"]
     return {
         "query": query,
         "looks_like_claim": search.looks_like_claim(query) if query else False,
         "results": [
             {
-                "name": college["name"],
-                "meta": f"{college['city']}, {college['state']} · {college['type'].title()}",
-                "url": f"/college/{college['slug']}",
-                "photo": college.get("photo"),
-                "data_origin": college["data_origin"],
+                "name": c["name"],
+                "meta": " · ".join(x for x in [
+                    c.get("city") or "",
+                    f"Score {results[c['slug']]['score']}" if results[c["slug"]]["score"] is not None else "",
+                    f"{results[c['slug']]['review_count']} reviews",
+                ] if x),
+                "url": f"/college/{c['slug']}",
+                "data_origin": "SURVEY",
             }
-            for college in matches
+            for c in college_matches(query)
         ],
     }
 
@@ -63,72 +88,88 @@ def api_search(q: str = ""):
 @app.get("/search")
 def search_submit(q: str = ""):
     """Pressing Enter without JavaScript: claim -> Check a claim; else the best college match."""
-    query = q.strip()
+    query = q.strip()[:120]
     if not query:
         return RedirectResponse("/", status_code=303)
     if search.looks_like_claim(query):
         return RedirectResponse(f"/check?q={quote(query)}", status_code=303)
-    matches = search.match_colleges(query, sample_data.all_colleges())
+    matches = college_matches(query)
     if matches:
         return RedirectResponse(f"/college/{matches[0]['slug']}", status_code=303)
     return RedirectResponse(f"/?q={quote(query)}", status_code=303)
 
 
-# ---------- College page (S2) ---------------------------------------------------
-@app.get("/college/{slug}")
-def college_page(request: Request, slug: str):
-    college = sample_data.get_college(slug)
-    if college is None:
-        return templates.TemplateResponse(request, "message.html", {
-            "title": "We don't have this college yet",
-            "text": "Only colleges with official data are listed.",
-        }, status_code=404)
-
-    topics = [voice.prepare_topic(row) for row in college.get("voice_topics", [])]
-    claims = [_add_student_words(claim) for claim in college.get("claims", [])]
-
-    return templates.TemplateResponse(request, "college.html", {
-        "college": college,
-        "claims": claims,
-        "topics": topics,
-        "voice_totals": voice.totals(topics),
-        "last_checked": sample_data.last_checked(),
-    })
-
-
-def _add_student_words(claim):
-    """Give the claim card's 'Students say' column its topic name and stance words."""
-    students = claim.get("students")
-    if not students:
-        return claim
-    return {**claim, "students": {
-        **students,
-        "topic_name": config.TOPICS[students["topic"]]["name"],
-        "words": voice.stance_words(students["topic"]),
-    }}
-
-
-# ---------- Screens built in later milestones -----------------------------------
-COMING_LATER = {
-    "check":  ("Check a claim", "Paste any college claim and see it beside official data. Built in milestone M3."),
-    "decide": ("Help me decide", "Five quick questions, then two options with sourced reasons. Built in milestone M5."),
-    "method": ("Sources & Method", "Where every kind of data comes from and how verdicts are decided. Built before the demo."),
+# ---------- College page -----------------------------------------------------------
+VERDICT_TEXT = {
+    "matches": "Matches", "partly_matches": "Partly matches", "contradicts": "Does not match",
+    "not_comparable": "Not directly comparable", "no_official_record": "No official record",
+}
+VERDICT_CHIP = {   # reuse the M0 chip colours
+    "matches": "supported", "partly_matches": "partly_supported", "contradicts": "conflicting",
+    "not_comparable": "unverified", "no_official_record": "unverified",
 }
 
 
+def official_tiles(college):
+    """The five light official tiles. Missing values say 'Not added yet'."""
+    o, sources = college.get("official", {}), college.get("sources", {})
+    rate = scoring.official_placement_rate(o)
+    fee = o.get("annual_tuition_btech_inr")
+    median = o.get("btech_median_salary_lpa")
+    rows = [
+        ("Median package", f"₹{median:g} LPA" if median is not None else None, o.get("median_year"), "btech_median_salary_lpa"),
+        ("Placed", f"{rate:.0f}%" if rate is not None else None, o.get("median_year"), "placed"),
+        ("Yearly tuition", f"₹{fee / 100000:.2f} L".replace(".00 L", " L") if fee else None, None, "annual_tuition_btech_inr"),
+        ("NAAC grade", o.get("naac_grade"), None, "naac_grade"),
+        ("NIRF Engineering", o.get("nirf_engineering_band"), o.get("nirf_year"), "nirf_engineering_band"),
+    ]
+    return [{"label": label, "value": value, "year": year, "source": sources.get(key)} for label, value, year, key in rows]
+
+
+@app.get("/college/{slug}")
+def college_page(request: Request, slug: str):
+    data = v2data.load()
+    college = data["by_slug"].get(slug)
+    if college is None:
+        return not_found(request)
+    result = data["results"][slug]
+    kept = data["kept"].get(slug, [])
+    filtered = data["filtered"].get(slug, [])
+    claims = [
+        {**claim, "verdict_key": v, "verdict_text": VERDICT_TEXT[v], "chip": VERDICT_CHIP[v]}
+        for claim, v in zip(college.get("claims", []), result["claim_verdicts"])
+    ]
+    topics = [
+        {"key": key, "name": scoring_config.TOPICS.get(key, (key.title(),))[0], **counts,
+         "total": counts["good"] + counts["mixed"] + counts["bad"]}
+        for key, counts in result["topics"].items()
+    ]
+    topics.sort(key=lambda t: -t["total"])
+    return page(request, "college.html", {
+        "college": college,
+        "r": result,
+        "tiles": official_tiles(college),
+        "claims": claims,
+        "topics": topics,
+        "promise": v2data.promise_counts(kept),
+        "internships": v2data.internship_counts(kept),
+        "reviews": v2data.review_cards(kept, data["detail"]),
+        "filtered": [{"id": r["id"], "reason": scoring_config.FLAG_REASONS[r["excluded_reason"]],
+                      "text": r["all_text"][:140]} for r in filtered],
+        "low_detail": sum(1 for r in kept if data["detail"].get(r["id"]) == 0),
+    })
+
+
+# ---------- Screens still to come -------------------------------------------------
 @app.get("/check")
 def check_page(request: Request, q: str = ""):
-    title, text = COMING_LATER["check"]
-    return templates.TemplateResponse(request, "message.html", {"title": title, "text": text, "query": q.strip()})
-
-
-@app.get("/decide")
-def decide_page(request: Request):
-    title, text = COMING_LATER["decide"]
-    return templates.TemplateResponse(request, "message.html", {"title": title, "text": text})
+    return page(request, "message.html", {
+        "title": "Check a claim",
+        "text": "Claims are checked on each college page for now. Search the college to see its claims.",
+        "query": q.strip()[:300],
+    })
 
 
 @app.get("/method")
 def method_page(request: Request):
-    title, text = COMING_LATER["method"]
-    return templates.TemplateResponse(request, "message.html", {"title": title, "text": text})
+    return page(request, "message.html", {"title": "Method", "text": "Coming next."})

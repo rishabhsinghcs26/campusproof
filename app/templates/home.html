@@ -1,8 +1,6 @@
-{# S1 Home: a headline, one big search bar and a few featured colleges. Nothing else. #}
+{# Home: search first. One big search bar, three quiet entry points, then the college cards. #}
 {% extends "base.html" %}
 {% from "components/search_bar.html" import search_bar %}
-{% from "components/cards.html" import college_card %}
-{% from "components/section_head.html" import section_head %}
 
 {% block title %}CampusProof: don't trust the brochure, trust the evidence{% endblock %}
 
@@ -13,18 +11,47 @@
       <span class="hero__line">Don’t trust the brochure.</span>
       <span class="hero__line">Trust the evidence.</span>
     </h1>
-    <p class="hero__sub">Claims, official data and student voices, side by side.</p>
+    <p class="hero__sub">Official data, real students and alumni, scored in the open.</p>
     {{ search_bar(no_match) }}
     {% if no_match %}<p class="hero__sub" role="status">No college matches “{{ no_match }}” yet.</p>{% endif %}
+    <nav class="entry-points" aria-label="Other ways in">
+      <a href="/fit">Find my fit</a>
+      <a href="/check">Check a claim</a>
+      <a href="/ask">Ask CampusProof</a>
+    </nav>
   </div>
 </section>
 
-<section class="section container featured" aria-labelledby="featured-title">
-  {# All featured colleges in the preview are fictional, so the section carries one Sample tag (R6). #}
-  {{ section_head("Featured colleges", "featured-title", data_origin=shared_origin(featured)) }}
-  <div class="card-grid">
-    {% for college in featured %}{{ college_card(college, loop.index0) }}{% endfor %}
+<section class="section container" aria-labelledby="colleges-title">
+  <div class="section-head">
+    <div class="section-head__titles">
+      <h2 class="section-title section-title--small" id="colleges-title">Colleges</h2>
+    </div>
   </div>
+  {% if cards %}
+  <div class="card-grid">
+    {% for c in cards %}
+    <a class="card score-card pop-in" style="--i: {{ loop.index0 }}" href="/college/{{ c.slug }}">
+      <div class="score-card__top">
+        <div>
+          <h3 class="college-card__name">{{ c.name }}</h3>
+          <p class="college-card__meta">{{ c.city or "Not added yet" }}</p>
+        </div>
+        <div class="score-card__score">
+          {% if c.score is not none %}<span class="num">{{ c.score }}</span>{% else %}<span class="muted small">—</span>{% endif %}
+        </div>
+      </div>
+      <div class="score-card__chips">
+        {% if c.tier %}<span class="tier-chip">{{ c.tier }}</span>{% endif %}
+        <span class="tag">{{ c.confidence }} confidence</span>
+      </div>
+      <p class="score-card__meta">{{ c.review_count }} reviews · {{ c.pillars_available }} of 4 pillars</p>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-inline">No colleges added yet.</p>
+  {% endif %}
 </section>
 {% endblock %}
 

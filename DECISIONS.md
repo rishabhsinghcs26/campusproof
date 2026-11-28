@@ -9,6 +9,10 @@
 | B1 | This laptop had only `CAMPUSPROOF_V2.md` in `C:\campusproof` (no git, no code). | Connected the folder to the GitHub repo (init + fetch + checkout `main`) instead of cloning elsewhere. | Keeps the V2 file where it was and works in the folder you named. |
 | B2 | The V2 brief says to reuse `ai.py` and the claim checker. | They were never built (only M0 exists). Gemini calls are new in `app/ai.py`; "Check a claim" stays a placeholder unless time is left. | Building them now would push the scoring and college pages past the 60 minutes. |
 | B3 | Python 3.12 is not installed here; 3.15 is. | venv uses Python 3.15; every pinned package installed fine. Excel is read with `openpyxl` (no pandas). | pandas adds a heavy dependency; the CSV module plus openpyxl is enough and easier to explain. |
+| B4 | Where does the site read V2 data from? | From `data/colleges.json` and `data/survey/clean.json`, loaded into memory and re-read when they change. MySQL import (`tools/import_v2.py`) comes once `.env` has the password. | There is no `.env` on this laptop yet, so MySQL is blocked; the spec allows the in-memory fallback. |
+| B5 | Charts: Chart.js or plain SVG/CSS? | **Plain SVG + CSS** (score ring, donuts, pillar bars, stacked topic bars), only our token colours. | No download, works offline, nothing to load, and every chart is ~10 lines you can explain. Looks the same to users. |
+| B6 | The M0 fictional preview colleges (Northfield etc.) on Home. | **Removed from Home and search.** Only colleges in `data/colleges.json` show. `sample_data.py` stays in the repo, unused. | V2 shows real survey data; mixing in fictional colleges would confuse judges. |
+| B7 | Expected package in Find my fit (spec lists it as an input, not a slider). | Folded into the "Placements & claims" factor: average of Pillar 1 and package fit. | Keeps 5 sliders as in the spec, and the student's package wish still changes the ranking. |
 
 Newest first. "Rishabh" = decided by Rishabh. "Internal" = small technical choice made while building, explained so it can be defended to judges.
 

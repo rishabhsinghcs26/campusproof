@@ -1,0 +1,70 @@
+{# Charts drawn with plain SVG and CSS: no chart library, works offline, uses our tokens only. #}
+
+{# Score ring: one teal arc on a quiet track, the number in the middle. #}
+{% macro score_ring(score, size=132) -%}
+{% set r = 52 %}{% set c = 326.73 %}
+<div class="ring" style="width: {{ size }}px; height: {{ size }}px">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="{{ r }}" class="ring__track"/>
+    {% if score is not none %}
+    <circle cx="60" cy="60" r="{{ r }}" class="ring__arc" stroke-dasharray="{{ (score / 100 * c) | round(2) }} {{ c }}"/>
+    {% endif %}
+  </svg>
+  <div class="ring__label">
+    {% if score is not none %}<span class="ring__value num">{{ score }}</span><span class="ring__of">of 100</span>
+    {% else %}<span class="ring__of">Not enough data</span>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# Donut with up to 3 parts: [(label, count, css class)]. Shows counts beside it. #}
+{% macro donut(parts, title) -%}
+{% set total = parts | sum(attribute=1) %}
+<figure class="donut">
+  <figcaption class="card-title">{{ title }}</figcaption>
+  {% if total == 0 %}
+    <p class="empty-inline">Not enough data</p>
+  {% else %}
+  <div class="donut__body">
+    <svg viewBox="0 0 42 42" class="donut__svg" aria-hidden="true">
+      <circle cx="21" cy="21" r="15.915" class="donut__track"/>
+      {% set ns = namespace(offset=25) %}
+      {% for label, count, kind in parts if count %}
+        {% set pct = count / total * 100 %}
+        <circle cx="21" cy="21" r="15.915" class="donut__seg {{ kind }}"
+                stroke-dasharray="{{ pct | round(2) }} {{ (100 - pct) | round(2) }}" stroke-dashoffset="{{ ns.offset | round(2) }}"/>
+        {% set ns.offset = ns.offset - pct %}
+      {% endfor %}
+    </svg>
+    <ul class="legend">
+      {% for label, count, kind in parts %}
+      <li><span class="dot {{ kind }}"></span>{{ label }}<strong class="num">{{ count }}</strong></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</figure>
+{%- endmacro %}
+
+{# Horizontal bar 0–100 with the value at the end ("Not enough data" when missing). #}
+{% macro pillar_bar(name, value, weight) -%}
+<div class="pbar">
+  <div class="pbar__head"><span>{{ name }}</span>
+    {% if value is not none %}<strong class="num">{{ value }}</strong>{% else %}<span class="muted">Not enough data</span>{% endif %}
+  </div>
+  <span class="bar"><span class="bar__fill" style="width: {{ value or 0 }}%"></span></span>
+  <span class="pbar__weight">Weight {{ (weight * 100) | round | int }}%</span>
+</div>
+{%- endmacro %}
+
+{# Stacked Good / Mixed / Bad bar for one survey topic. #}
+{% macro topic_stack(t) -%}
+<div class="tstack">
+  <div class="tstack__head"><span>{{ t.name }}</span><span class="muted num">{{ t.total }}</span></div>
+  <div class="stance-bar" role="img" aria-label="{{ t.good }} good, {{ t.mixed }} mixed, {{ t.bad }} bad">
+    {% if t.good %}<span class="stance-bar__seg stance--positive" style="flex: {{ t.good }}"></span>{% endif %}
+    {% if t.mixed %}<span class="stance-bar__seg stance--mixed" style="flex: {{ t.mixed }}"></span>{% endif %}
+    {% if t.bad %}<span class="stance-bar__seg stance--negative" style="flex: {{ t.bad }}"></span>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
