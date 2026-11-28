@@ -14,7 +14,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app import config, scoring, scoring_config, search, v2data
+from app import config, insights, scoring, scoring_config, search, v2data
 from app.formatting import register_filters
 
 APP_DIR = Path(__file__).resolve().parent
@@ -157,7 +157,22 @@ def college_page(request: Request, slug: str):
         "filtered": [{"id": r["id"], "reason": scoring_config.FLAG_REASONS[r["excluded_reason"]],
                       "text": r["all_text"][:140]} for r in filtered],
         "low_detail": sum(1 for r in kept if data["detail"].get(r["id"]) == 0),
+        "insights": insights.college_cards(kept, data["tags"], data["detail"]) if kept else None,
     })
+
+
+# ---------- Insights dashboard (all colleges) --------------------------------------
+@app.get("/insights")
+def insights_page(request: Request):
+    data = v2data.load()
+    board = insights.dashboard(data["colleges"], data["kept"], data["filtered"], data["tags"])
+    topic_bad = {}
+    for slug, result in data["results"].items():
+        for topic, counts in result["topics"].items():
+            topic_bad[topic] = topic_bad.get(topic, 0) + counts["bad"]
+    fallback = sorted(((scoring_config.TOPICS.get(k, (k,))[0], n) for k, n in topic_bad.items() if n), key=lambda x: -x[1])[:8]
+    return page(request, "insights.html", {"b": board, "colleges": data["colleges"], "fallback": fallback,
+                                           "fallback_max": fallback[0][1] if fallback else 1})
 
 
 # ---------- Screens still to come -------------------------------------------------

@@ -1,0 +1,55 @@
+{# Insights dashboard: what students raise most, across all colleges. Counts come from Python. #}
+{% extends "base.html" %}
+{% block title %}Insights · CampusProof{% endblock %}
+
+{% block content %}
+<section class="container college-head">
+  <h1 class="college-head__name">Insights</h1>
+  {% if b.confused %}
+  <p class="insights-headline">Most students were confused about <strong>{{ b.confused[0] }}</strong> <span class="muted num">· {{ b.confused[1] }} students</span></p>
+  {% else %}
+  <p class="college-head__meta">What students raise most, across every college.</p>
+  {% endif %}
+</section>
+
+<section class="container section section--tight">
+  <div class="chart-grid chart-grid--two">
+    <div class="card">
+      <p class="card-title">{% if b.has_labels %}Top issues across all colleges{% else %}Topics rated “bad” most often{% endif %}</p>
+      {% set rows = b.top if b.has_labels else fallback %}
+      {% set peak = b.top_max if b.has_labels else fallback_max %}
+      {% if rows %}
+      <div class="stack stack--tight hbar-list">
+        {% for label, n in rows %}
+        <div class="pbar">
+          <div class="pbar__head"><span>{{ label }}</span><strong class="num">{{ n }}</strong></div>
+          <span class="bar"><span class="bar__fill" style="width: {{ (n / peak * 100) | round }}%"></span></span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<p class="empty-inline">No survey answers yet.</p>{% endif %}
+    </div>
+    <div class="card">
+      <p class="card-title">Reviews used vs filtered out</p>
+      <ul class="used-list">
+        {% for u in b.used %}
+        <li><span>{{ u.name }}</span><span class="num"><strong>{{ u.used }}</strong> used · {{ u.filtered }} filtered</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {% if b.grid %}
+  <div class="card topics-card">
+    <p class="card-title">Top 5 issues by college</p>
+    <div class="heat" style="--cols: {{ colleges | length }}">
+      <span></span>{% for c in colleges %}<span class="heat__col">{{ c.name }}</span>{% endfor %}
+      {% for row in b.grid %}
+        <span class="heat__row">{{ row.issue }}</span>
+        {% for cell in row.cells %}<span class="heat__cell num" style="--level: {{ cell.level }}">{{ cell.count or "" }}</span>{% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
