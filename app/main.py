@@ -6,6 +6,7 @@ Then open http://127.0.0.1:8000
 Each route gathers plain data (dicts and lists) from app/v2data.py, then hands
 it to a Jinja2 template in app/templates. Routes never build HTML themselves.
 """
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -227,13 +228,44 @@ def ask_page(request: Request, q: str = ""):
 
 
 # ---------- Screens still to come -------------------------------------------------
+CLAIM_METRIC_WORDS = [   # first match wins
+    ("highest_package", ("highest", "max", "top package")),
+    ("average_package", ("average", "avg", "mean")),
+    ("median_package", ("median",)),
+    ("placement_rate", ("%", "percent", "placement rate", "placed")),
+]
+
+
+def parse_claim(text):
+    """'95% placement in 2025' -> metric, value and year, using simple rules (no AI)."""
+    lowered = text.lower()
+    metric = next((m for m, words in CLAIM_METRIC_WORDS if any(w in lowered for w in words)), "other")
+    year_match = re.search(r"\b(20\d\d)\b", text)
+    without_year = re.sub(r"\b20\d\d\b", " ", text)
+    number = re.search(r"\d+(?:\.\d+)?", without_year.replace(",", ""))
+    value = float(number.group()) if number else None
+    if value is not None and metric.endswith("package") and re.search(r"crore|\bcr\b", lowered):
+        value *= 100   # 1.6 crore = 160 LPA
+    return {"text": text, "metric": metric, "value": value, "year": int(year_match.group(1)) if year_match else None}
+
+
 @app.get("/check")
-def check_page(request: Request, q: str = ""):
-    return page(request, "message.html", {
-        "title": "Check a claim",
-        "text": "Claims are checked on each college page for now. Search the college to see its claims.",
-        "query": q.strip()[:300],
-    })
+def check_page(request: Request, q: str = "", college: str = ""):
+    data = v2data.load()
+    claim_text = q.strip()[:300]
+    chosen = data["by_slug"].get(college)
+    result = None
+    if claim_text and chosen:
+        claim = parse_claim(claim_text)
+        verdict = scoring.check_claim(claim, chosen.get("official", {}))
+        o = chosen.get("official", {})
+        official_value = {"median_package": o.get("btech_median_salary_lpa"),
+                          "placement_rate": scoring.official_placement_rate(o)}.get(claim["metric"])
+        result = {"claim": claim, "verdict_text": VERDICT_TEXT[verdict], "chip": VERDICT_CHIP[verdict],
+                  "official_value": official_value, "official_year": o.get("median_year"),
+                  "metric_name": claim["metric"].replace("_", " ")}
+    return page(request, "check.html", {"q": claim_text, "colleges": data["colleges"], "chosen": chosen,
+                                        "result": result})
 
 
 @app.get("/method")

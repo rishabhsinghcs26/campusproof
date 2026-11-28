@@ -17,6 +17,11 @@ Legend: ✅ done and **verified by running it** · 🟡 done but **untested** ·
 | 8. Method page + final check | ✅ | `/method` reads every weight, threshold, tier range and flag rule from `app/scoring_config.py`. Every route checked: `/`, `/api/search`, `/search` (college → page, claim → `/check`), `/college/gla-university`, `/college/nope` (404), `/insights`, `/fit`, `/ask`, `/check`, `/method`. 10 tests pass. No banned words in V2 pages. |
 | MySQL import | 🟡 | `tools/import_v2.py` creates `college_v2`, `reviews`, `alumni_records` (parameterised SQL) and reloads them. **Not run: no `.env` with the MySQL password yet.** |
 
+| Live data run (28 Nov) | ✅ | `gemini-2.5-flash` was retired (404), so the model is now `gemini-3.5-flash` (set `GEMINI_MODEL` in `.env` to change it). 45 reviews labelled, 6 AI summaries passed the number check, Ask answers from our data. MySQL database created (`setup_db.py`) and loaded: 6 colleges, 52 reviews, 3 flagged. Insight cards and the dashboard now count by Gemini's topic, because its issue wording varied too much to count exact labels. |
+| Check a claim | ✅ | `/check`: paste a claim, choose the college → rules read the metric, value and year (no AI) and compare with official data. Shows "No official record" until official data is added. 12 tests pass. |
+
+**Still open:** official data, claims and alumni records in `data/colleges.json` (Akshat). Rishabh's own trial row is not excluded yet (needs its row number). Setup on a second laptop is untested.
+
 ### To go live with real data (Rishabh, in this order)
 1. Copy `.env.example` to `.env`; type the MySQL password and `GEMINI_API_KEY` yourself.
 2. Put the form export in `data\survey\` (CSV or .xlsx). Add your own trial row to `data\survey

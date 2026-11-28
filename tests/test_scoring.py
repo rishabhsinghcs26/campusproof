@@ -65,3 +65,10 @@ def test_score_all_end_to_end():
     assert results["b"]["pillars"]["students"] == 45     # (1*0 + 10*50) / 11 = 45.5 -> 45 (round half to even)
     assert results["a"]["score"] == 62 and results["a"]["tier"] == "Tier 3"
     assert results["a"]["confidence"] == "Low"
+
+
+def test_parse_claim():
+    from app.main import parse_claim
+    assert parse_claim("95% placement in 2025") == {"text": "95% placement in 2025", "metric": "placement_rate", "value": 95.0, "year": 2025}
+    assert parse_claim("Highest package 1.6 crore")["value"] == 160.0
+    assert parse_claim("Median package 6.5 LPA")["metric"] == "median_package"

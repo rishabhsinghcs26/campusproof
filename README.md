@@ -76,3 +76,16 @@ docs/                NIRF data-entry guide, screenshots
 `CAMPUSPROOF_BUILD_SPEC.md` (source of truth) · `PROGRESS.md` · `DECISIONS.md` · `CLAUDE.md`
 
 Inter font © The Inter Project Authors, SIL Open Font License 1.1 (`app/static/fonts/OFL.txt`).
+
+
+## Version 2: load the survey and run the AI steps
+From `C:\campusproof` in PowerShell, in this order:
+```powershell
+.venv\Scripts\python.exe tools\import_survey.py     # survey file in data\survey\ (CSV or .xlsx, never committed)
+.venv\Scripts\python.exe toolsi_label.py          # Gemini labels (needs GEMINI_API_KEY in .env)
+.venv\Scripts\python.exe toolsi_summaries.py      # AI summaries, cached
+.venv\Scripts\python.exe tools\setup_db.py          # first time only: creates the MySQL database
+.venv\Scripts\python.exe tools\import_v2.py         # loads colleges + reviews into MySQL
+.venv\Scripts\python.exe -m pytest -q tests          # formula tests
+```
+The Gemini model is `gemini-3.5-flash`; set `GEMINI_MODEL` in `.env` to change it.

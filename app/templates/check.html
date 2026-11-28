@@ -1,0 +1,36 @@
+{# Check a claim: paste a college's claim, pick the college, see it beside official data. Rules only, no AI. #}
+{% extends "base.html" %}
+{% block title %}Check a claim · CampusProof{% endblock %}
+
+{% block content %}
+<section class="container college-head ask">
+  <h1 class="college-head__name">Check a claim</h1>
+  <p class="college-head__meta">Paste what a college advertises. We compare it with official data using fixed rules.</p>
+
+  <form class="card check-form" action="/check" method="get">
+    <label class="fit-field"><span>The claim</span>
+      <input class="fit-input" type="text" name="q" maxlength="300" value="{{ q }}" placeholder="e.g. 95% placement in 2025" required></label>
+    <label class="fit-field"><span>College</span>
+      <select class="fit-input" name="college" required>
+        <option value="">Choose a college</option>
+        {% for c in colleges %}<option value="{{ c.slug }}" {% if chosen and chosen.slug == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select></label>
+    <button class="button" type="submit">Check</button>
+  </form>
+
+  {% if result %}
+  <div class="card ask__answer">
+    <p class="claim-row__text">“{{ result.claim.text }}”</p>
+    <div class="claim-row__meta">
+      <span class="verdict verdict--{{ result.chip }}">{{ result.verdict_text }}</span>
+      <span class="muted small">Read as: {{ result.metric_name }}{% if result.claim.value is not none %} · {{ result.claim.value | round(2) }}{% endif %}{% if result.claim.year %} · {{ result.claim.year }}{% endif %}</span>
+    </div>
+    <p class="small check-official">
+      {% if result.official_value is not none %}Official figure for {{ chosen.name }}: <strong class="num">{{ result.official_value | round(2) }}</strong>{% if result.official_year %} ({{ result.official_year }}){% endif %}
+      {% else %}Official figure for {{ chosen.name }}: <span class="muted">Not added yet</span>{% endif %}
+    </p>
+    <p class="muted small">Within ±5% matches · 5–15% partly matches · a different year, or average vs median, is not directly comparable. <a href="/method">Method</a></p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
